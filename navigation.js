@@ -1,9 +1,9 @@
 const navToggle = document.querySelector('.nav-toggle');
 const primaryNav = document.getElementById('primary-nav');
-const loginMenu = primaryNav.querySelector('.login-menu');
+const menus = primaryNav.querySelectorAll('.nav-menu');
 function closePrimaryNav() {
   navToggle.setAttribute('aria-expanded', 'false');
-  loginMenu.open = false;
+  menus.forEach(menu => { menu.open = false; });
 }
 navToggle.addEventListener('click', () => {
   if (navToggle.getAttribute('aria-expanded') === 'true') closePrimaryNav();
@@ -14,9 +14,10 @@ document.addEventListener('click', event => {
 });
 document.addEventListener('keydown', event => {
   if (event.key !== 'Escape') return;
-  if (loginMenu.open) {
-    loginMenu.open = false;
-    loginMenu.querySelector('summary').focus();
+  const openMenu = [...menus].find(menu => menu.open);
+  if (openMenu) {
+    openMenu.open = false;
+    openMenu.querySelector('summary').focus();
   } else if (navToggle.getAttribute('aria-expanded') === 'true') {
     closePrimaryNav();
     navToggle.focus();

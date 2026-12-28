@@ -1,0 +1,98 @@
+.owner-guide,.owner-ledger {padding:clamp(40px,6vw,92px) 6vw;scroll-margin-top:100px}
+.owner-guide h2,.owner-ledger h2 {font:400 clamp(34px,4.4vw,66px)/1.08 var(--font-heading);letter-spacing:-.025em}
+.owner-guide h3 {font:400 clamp(22px,2.1vw,32px)/1.15 var(--font-heading);margin:0 0 12px}
+.owner-ledger,.owner-plans {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,4vw,64px)}
+.guide-intro {display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.guide-intro p {max-width:72ch}
+.lease-steps {
+  list-style:none; display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(14px,2vw,28px); padding:0; margin:36px 0 0;
+}
+.lease-steps li {
+  display:flex; flex-direction:column; align-items:stretch; justify-content:flex-end;
+  min-height:clamp(280px,26vw,380px); padding:clamp(105px,10vw,160px) clamp(20px,2.4vw,38px) clamp(20px,2.4vw,38px);
+  border-radius:8px; color:#fffaf0; background-color:#102637;
+  position:relative; isolation:isolate;
+}
+.lease-steps li > img,.lease-steps li::before {position:absolute;inset:0;width:100%;height:100%;border-radius:inherit}
+.lease-steps li > img {object-fit:cover;z-index:-2}
+.lease-steps li::before {
+  content:"";z-index:-1;
+  background-image:linear-gradient(180deg,rgba(8,22,29,.06),rgba(8,22,29,.80) 48%,rgba(8,22,29,.97));
+  background-size:cover; background-position:center;
+}
+.lease-steps li p {max-width:54ch}
+.plan-section {background:#eceadd}
+.owner-plans {gap:16px;margin:28px 0 16px}
+.owner-plans article {background:#fffdf7;padding:clamp(22px,3vw,48px);border-radius:8px;border-top:4px solid #bd8863}
+.owner-plans article:first-child {background:#154b3e;color:#fffaf0}
+.owner-rate {font:400 clamp(42px,5vw,72px)/1.1 var(--font-heading);margin:18px 0}
+.owner-rate small {font:500 16px/1.4 var(--font-body);display:block}
+.owner-note,.ledger-note {font-size:15px}
+.owner-note a,.owner-decision a:not(.button) {text-decoration:underline;text-underline-offset:4px}
+.owner-ledger {background:#122c43;color:#fffaf0;align-items:center}
+.owner-ledger p,.owner-decision p {margin:16px 0}
+.owner-ledger label {display:flex;justify-content:space-between;align-items:center;margin-top:24px}
+.owner-ledger output {font:400 28px var(--font-heading)}
+.owner-ledger input {width:100%;accent-color:#dfae8d;min-height:40px}
+.fee-ledger {margin:0}.fee-ledger div {display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #ffffff40}
+.fee-ledger dd {margin:0;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ledger-total {font-weight:700;color:#f2c5a4}
+.owner-decision>div {max-width:760px;margin:auto}
+.owner-decision .button {background:#154b3e;color:white;margin:8px 12px 8px 0}
+@media(max-width:660px){.owner-plans,.owner-ledger,.lease-steps{grid-template-columns:1fr}}
+
+main > .rental-analysis {margin:0 6vw;padding-bottom:clamp(40px,6vw,92px)}
+
+.cost-intro {max-width:64ch;margin:14px 0 28px}
+.cost-controls,.cost-cards {display:grid;gap:clamp(14px,2vw,30px)}
+.cost-controls {grid-template-columns:repeat(2,minmax(0,1fr));padding:24px;background:#e9e9de;border-radius:8px}
+.cost-controls label {display:grid;grid-template-rows:1fr auto auto;gap:8px;font-size:15px}
+.cost-controls output {font:400 28px var(--font-heading);color:#154b3e}
+.cost-controls input {width:100%;min-height:30px;accent-color:#15533e}
+.cost-cards {grid-template-columns:1fr 1fr;margin-top:20px}
+.cost-cards article {padding:clamp(20px,3vw,44px);border:1px solid #c8cfc5;border-radius:8px;background:#fffdf8}
+.cost-cards article:last-child {background:#154b3e;color:#fffaf0}
+.cost-cards dl {margin-top:18px}
+.cost-cards .fee-ledger div {border-color:#97aa9c80}
+.cost-total {font-weight:700}
+.cost-result {font:400 clamp(21px,2vw,30px)/1.35 var(--font-heading);margin:22px 0 10px}
+.plan-details details {padding:18px 0;border-bottom:1px solid #b9c4bc}
+.plan-details summary {cursor:pointer;font-weight:650}
+.plan-details details p {margin:12px 0 0;max-width:74ch}
+.plan-details details a {text-decoration:underline}
+@media(max-width:850px){.cost-controls{grid-template-columns:1fr 1fr}}
+@media(max-width:660px){.cost-cards{grid-template-columns:1fr}.cost-controls{padding:16px}}
+
+.cost-assumptions {margin:14px 0;color:#43554e;font-size:16px}
+
+.owner-stories {margin:0 6vw clamp(40px,6vw,92px)}
+.owner-stories .owner-guarantees > h2 {font:400 clamp(36px,4.7vw,76px)/1.04 var(--font-heading);margin:0 0 18px}
+
+.plan-comparison {margin:20px 0;background:#fffdf8;border:1px solid #aebcb2;border-radius:8px;color:#173d33}
+.plan-comparison summary {cursor:pointer;padding:18px clamp(12px,2vw,26px);font:400 clamp(20px,2vw,26px) var(--font-heading)}
+.plan-comparison summary:focus-visible {outline:3px solid #996544;outline-offset:2px}
+.plan-comparison table {width:100%;border-collapse:collapse;table-layout:fixed;font-size:clamp(14px,1.25vw,18px)}
+.plan-comparison th,.plan-comparison td {padding:10px clamp(7px,1.5vw,20px);text-align:left;vertical-align:top;border-top:1px solid #d3dbd4;overflow-wrap:break-word}
+.plan-comparison thead {background:#154b3e;color:white}
+.plan-comparison thead th:first-child {width:43%}
+.plan-comparison th[scope=rowgroup] {background:#e7ede5}
+.plan-comparison th[scope=row] {font-weight:500}
+
+.plan-included {display:inline-flex;align-items:center;gap:3px;color:#15533e;font-weight:750;vertical-align:middle}
+.plan-included img {width:18px;height:18px;object-fit:contain}
+.calculator-options {display:flex;flex-wrap:wrap;gap:.5rem;margin:1.4rem 0}
+.calculator-options button,.calculator-section button {padding:.65rem .9rem;border-radius:.45rem;border:1px solid #9aaba1;color:#153a30;background:#fffaf1}
+.calculator-options button {display:flex;align-items:center;gap:.5rem}
+.calculator-options svg {width:20px;height:20px;stroke:currentColor;stroke-width:1.7;fill:none}
+.calculator-options button[aria-pressed=true],.calculator-inquiry button {background:#174638;color:white}
+.calc-grid {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem;margin:1.5rem 0}
+#scenario fieldset {padding:1rem;border:1px solid #c8cbbf;margin:0 0 1rem}
+#calc-fields {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.8rem}
+#calc-fields input {display:block;width:100%;padding:.5rem;font:inherit;border:1px solid #88998f;border-radius:.3rem}
+#calc-chart {margin:1rem 0;font-size:.85rem}
+#calc-chart svg {display:block;width:100%;max-height:10rem}
+#calc-details table {width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#calc-details td,#calc-details th {padding:.35rem;text-align:left;border-bottom:1px solid #c8cbbf}
+.calculator-section .calculator-inquiry {margin:2rem 0;width:100%}
+@media(max-width:740px){.calc-grid{grid-template-columns:1fr}}

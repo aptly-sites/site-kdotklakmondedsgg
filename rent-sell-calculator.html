@@ -1,0 +1,475 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rent VS. Sell Calculator | Copper Vine</title><link rel="stylesheet" href="homepage.css"><link rel="stylesheet" href="owner-resources.css"><script defer src="navigation.js"></script><link rel="canonical" href="rent-sell-calculator.html">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js" integrity="sha512-+NqPlbbtM1QqiK8ZAo4Yrj2c4lNQoGv8P79DPtKzj++l5jnN39rHA/xsqn8zE9l0uSoxaCdrOgFs6yjyfbBxSg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" type="text/css" href="//cdnjs.cloudflare.com/ajax/libs/jqueryui/1.10.3/css/base/jquery.ui.all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jqPlot/1.0.8/jquery.jqplot.min.css" integrity="sha512-t+f30iN2gaBKFoysadEsaLpUsJ+psmHXRvz5WKztPFZ72XEoe6JY92VF2CmdYBtPsbmaiKECZZi/NrNQS5MntQ==" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://resources.nesthub.com/css/rent-sell-calc-bs5.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jqPlot/1.0.8/jquery.jqplot.min.js" integrity="sha512-empa5Y87YvQmWo3VZ2tZLokl0c2lpskHB34394Nkt5bv3oNULOJZxqfNzGitbUqg2sunt6/qadAoXY3kGCqXGw==" crossorigin="anonymous"></script>
+<script defer type="text/javascript" src="https://resources.nesthub.com/js/rent-sell-calc-v3.js"></script>
+</head><body><header class="in-room"><a href="index.html#home" aria-label="Copper Vine home"><img src="assets/copper-vine.webp" alt="Copper Vine"></a><button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" type="button">Menu ☰</button><nav id="primary-nav" aria-label="Primary"><details class="nav-menu owners-menu" name="primary-dropdown"><summary>Owners</summary><div>
+    <a href="property-management.html">Overview</a>
+    <a href="property-management.html#plan-pricing">Pricing</a>
+    <a href="property-management.html#owner-calculators">Calculators</a>
+    <a href="property-management.html#owner-faq">FAQs</a>
+    <a href="property-management.html#rental-analysis">Rental Analysis</a>
+    <a href="owners.html">Existing Owners</a>
+  </div></details><a href="tenants.html">Residents</a>
+  <a href="vendors.html">Vendors</a>
+  <a href="agents.html">Agents</a>
+  <details class="nav-menu" name="primary-dropdown"><summary>Company</summary><div><a href="our-team.html">Team</a><a href="/blog/">Blog</a><a href="contact.html">Contact Us</a><a href="careers.html">Careers</a></div></details>
+  <a class="navcta" href="westminster-homes-for-rent.html">Find a rental ↗</a>
+  <details class="login-menu nav-menu" name="primary-dropdown"><summary>Login</summary><div>
+    <a href="https://coppervinepropertymanagement.rentvine.com/portals/owner/">Owner portal</a>
+    <a href="https://coppervinepropertymanagement.rentvine.com/portals/resident/">Resident portal</a>
+    <a href="https://portal.getaptly.com/kDoTkLAKmonDedSGG/applicant/home/login">Applicant login</a>
+  </div></details></nav></header>
+<main id="home"><section class="resource-hero"><h1>Rent VS. Sell Calculator</h1></section><article class="resource-copy"><div id="rent-sell-calc">
+    <div class="printed-header">
+      <p></p><address>
+			<span class="street-address">11859 N. Pecos St #200</span>
+			<span class="locality">Westminster</span>, <span class="region">CO</span> <span class="postal-code">80234</span>
+		</address> <a href="tel:+1-303-750-7070" class="tel">303.750.7070</a>
+    </div>
+
+    <section class="calc-hero">
+      <div class="calc-hero__prompt">
+        <h2 class="calc-hero__sub">Should I Sell or Rent Out My House?</h2>
+      </div>
+    </section>
+
+    <section class="calc-form pt-6">
+			<form id="calculator">
+        <div id="calcCarousel" class="calc-form__carousel carousel slide">
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+							<div class="calc-instructions">
+								<div class="calc-instructions__left">
+									<h3 class="calc-form__heading">Step 1 of 3</h3>
+								</div>
+								<div class="calc-instructions__right">
+									<h3 class="calc-instructions__heading">Instructions:</h3>
+						      <div class="form-check form-switch calc-instructions__toggle">
+						        <span class="custom-switch__label custom-switch__label--left">Hide</span>
+						        <input class="form-check-input custom-control-input collapsed" type="checkbox" id="instructionsSwitch">
+						        <label class="form-check-label custom-switch__label custom-switch__label--right" for="instructionsSwitch">Show</label>
+						      </div>
+								</div>
+							</div>
+							<div class="calc-instructions__steps collapse" id="collapseInstructions">
+								<ol>
+		              <li>Complete the input boxes as described. Once all required inputs are complete, the Rent vs Sell calculator will automatically calculate your answer.</li>
+		              <li>Use the links when available to find the data requested if you don't already have that information.</li>
+		              <li>Select the ? Icon next to the input label to learn more about the requested data.</li>
+		              <li>Refresh the model to return all advanced inputs to default amounts.</li>
+		            </ol>
+							</div>
+							<h4 class="calc-form__sub">Property Information</h4>
+              <div class="calc-form__container">
+                <div class="form-group form-group-text is-required">
+                  <label for="home_value">Home Value <span class="info-btn" title="Enter how much you think the house would sell for - NOT the asking price"><i class="fal fa-info-circle"></i></span></label>
+                  <div class="input-group">
+                    <div class="input-group-prepend"><span class="input-group-text">$</span></div>
+                    <input id="home_value" type="text" class="form-control" name="home-value" value="158000">
+                  </div>
+                </div>
+                <div class="form-group form-group-text is-required">
+                  <label for="price_paid">Price Paid</label>
+                  <div class="input-group">
+                    <div class="input-group-prepend"><span class="input-group-text">$</span></div>
+                    <input id="price_paid" type="text" class="form-control" name="price-paid" value="158000">
+                  </div>
+                </div>
+                <div class="form-group form-group-text is-required">
+                  <label for="original_mortgage">Original Mortgage <span class="info-btn" title="Enter the amount of your original mortgage loan amount"><i class="fal fa-info-circle"></i></span></label>
+                  <div class="input-group">
+                    <div class="input-group-prepend"><span class="input-group-text">$</span></div>
+                    <input id="original_mortgage" type="text" class="form-control" name="original-mortgage" value="126400">
+                  </div>
+                </div>
+                <div class="form-group form-group-text is-required">
+                  <label for="mortgage_balance">Mortgage Balance <span class="info-btn" title="Enter the current balance owed on your mortgage loan"><i class="fal fa-info-circle"></i></span></label>
+                  <div class="input-group">
+                    <div class="input-group-prepend"><span class="input-group-text">$</span></div>
+                    <input id="mortgage_balance" type="text" class="form-control" name="mortgage-balance" value="98000">
+                  </div>
+                </div>
+                <div class="form-group form-group-text is-required">
+                  <label for="interest_rate">Interest Rate <span class="info-btn" title="Mortgage interest Rate - Enter the current interest rate on your loan"><i class="fal fa-info-circle"></i></span></label>
+                  <div class="input-group">
+                    <div class="input-group-prepend"><span class="input-group-text">%</span></div>
+                    <input id="interest_rate" type="text" class="form-control" name="interest-rate" value="5">
+                  </div>
+                </div>
+                <div class="form-group form-group-text is-required">
+                  <label for="mortgage_payment">Mortgage Payment <span class="info-btn" title="This amount is calculated automatically. If your actual Principal and Interest payment differs from this amount, add or subtract the difference in the next box"><i class="fal fa-info-circle"></i></span></label>
+                  <div class="input-group">
+                    <div class="input-group-prepend"><span class="input-group-text">$</span></div>
+                    <input id="mortgage_payment" type="text" class="form-control" name="mortgage-payment" value="758">
+                  </div>
+                  </div>
+              </div>
+              <div class="calc-form__controls">
+                <button class="calc-form__btn ms-auto" href="#calcCarousel">Next
+									</button>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <h3 class="calc-form__heading">Step 2 of 3</h3>
+              <h4 class="calc-form__sub">property information, continued</h4>
+              <div class="calc-form__container">
+
+                <div class="form-group form-group-text is-required">
+                  <label for="mortgage_difference">Mortgage Difference <span class="info-btn" title="If your actual Principal and Interest payment differs from your Mortgage Payment on the previous step, add or subtract the difference in this box"><i class="fal fa-info-circle"></i></span></label>
+                  <div class="input-group">
+                    <div class="input-group-prepend"><span class="input-group-text">$</span></div>
+                    <input id="mortgage_difference" type="text" class="form-control" name="mortgage-difference" value="0">
+                  </div>
+                </div>
+                <div class="form-group form-group-text is-required">
+                  <label for="other_costs">Taxes, Ins, Comn Charges <span class="info-btn" title="Enter the annual cost of property taxes, insurance and any common charges or association dues for your property."><i class="fal fa-info-circle"></i></span></label>
+                  <div class="input-group">
+                    <div class="input-group-prepend"><span class="input-group-text">$</span></div>
+                    <input id="other_costs" type="text" class="form-control" name="taxes-ins-comn-charges" value="2000">
+                  </div>
+                </div>
+                <div class="form-group form-group-text is-required">
+                  <label for="monthly_rent">Monthly Rent <span class="info-btn" title="Enter or estimate the amount of monthly rent you can get for your property"><i class="fal fa-info-circle"></i></span></label>
+                  <div class="input-group">
+                    <div class="input-group-prepend"><span class="input-group-text">$</span></div>
+                    <input id="monthly_rent" type="text" class="form-control" name="monthly-rent" value="1150">
+                  </div>
+                </div>
+                <div class="form-group form-group-text is-required">
+                  <label for="appreciation_rate">Appreciation Rate <span class="info-btn" title="Enter the % of average annual home price increase/decrease you expect to realize over your holding period."><i class="fal fa-info-circle"></i></span></label>
+                  <div class="input-group">
+                    <div class="input-group-prepend"><span class="input-group-text">%</span></div>
+                    <input id="appreciation_rate" type="text" class="form-control" name="appreciation-rate" value="5">
+                  </div>
+                </div>
+                <div class="form-group form-group-text is-required">
+                  <label for="years_to_hold">Years to Hold <span class="info-btn" title="Enter a number between 1 and 50 - This is your time horizon. i.e. I want to see if it's better to sell now or later, and the impact that this decision has on my wealth"><i class="fal fa-info-circle"></i></span></label>
+                  <div class="input-group">
+                    <div class="input-group-prepend"><span class="input-group-text">#</span></div>
+                    <input id="years_to_hold" type="text" class="form-control" name="years-to-hold" value="5">
+                  </div>
+                </div>
+                <fieldset class="form-group form-group-radio is-required">
+                  <legend for="primary_residence">Primary Residence? <span class="info-btn" title="If this qualifies as your primary residence you can exlcude the gain of up to $500,000 from the sale of your property from taxation."><i class="fal fa-info-circle"></i></span></legend>
+                  <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="primary-residence" id="primary_residence_0" value="Yes" checked>
+                    <label class="form-check-label" for="primary_residence_0">Yes</label>
+                  </div>
+                  <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="primary-residence" id="primary_residence_1" value="No">
+                    <label class="form-check-label" for="primary_residence_1">No</label>
+                  </div>
+                </fieldset>
+              </div>
+
+              <a class="calc-form__advanced-toggle" href="#collapseAdvancedOptions">optional advanced inputs <i class="fal fa-angle-down"></i></a>
+
+              <div class="collapse" id="collapseAdvancedOptions">
+                <div class="calc-form__container">
+                  <div class="form-group form-group-text">
+                    <label for="make_ready_costs">Make-Ready Costs <span class="info-btn" title="Amnt spent on refurbishing - used in the capital gains tax calc"><i class="fal fa-info-circle"></i></span></label>
+                    <div class="input-group">
+                      <div class="input-group-prepend"><span class="input-group-text">$</span></div>
+                      <input id="make_ready_costs" type="text" class="form-control" name="make-ready-costs" value="10000">
+                    </div>
+                  </div>
+                  <div class="form-group form-group-text">
+                    <label for="mortgage_term">Mortgage Term <span class="info-btn" title="Enter the term in months of your mortgage. Most mortgages are 360 months (30 years)"><i class="fal fa-info-circle"></i></span></label>
+                    <div class="input-group">
+                      <div class="input-group-prepend"><span class="input-group-text">Months</span></div>
+                      <input id="mortgage_term" type="text" class="form-control" name="mortgage-term" value="360">
+                    </div>
+                  </div>
+                  <div class="form-group form-group-text">
+                    <label for="transfer_costs_now">Transfer Costs Now <span class="info-btn" title="Enter as a % of your sales price such costs as excise taxes, filing fees or other closing costs"><i class="fal fa-info-circle"></i></span></label>
+                    <div class="input-group">
+                      <div class="input-group-prepend"><span class="input-group-text">%</span></div>
+                      <input id="transfer_costs_now" type="text" class="form-control" name="transfer-costs-now" value="1">
+                    </div>
+                  </div>
+                  <div class="form-group form-group-text">
+                    <label for="transfer_costs_later">Transfer Costs Later <span class="info-btn" title="Enter as a % of your sales price estimated future costs such as excise taxes, filing fees or other closing costs"><i class="fal fa-info-circle"></i></span></label>
+                    <div class="input-group">
+                      <div class="input-group-prepend"><span class="input-group-text">%</span></div>
+                      <input id="transfer_costs_later" type="text" class="form-control" name="transfer-costs-later" value="1">
+                    </div>
+                  </div>
+                  <div class="form-group form-group-text">
+                    <label for="prepayment_penalty">Prepayment Penalty <span class="info-btn" title="There may be a loan prepayment penalty. Enter as a % of outstanding loan amount"><i class="fal fa-info-circle"></i></span></label>
+                    <div class="input-group">
+                      <div class="input-group-prepend"><span class="input-group-text">%</span></div>
+                      <input id="prepayment_penalty" type="text" class="form-control" name="prepayment-penalty" value="0">
+                    </div>
+                  </div>
+                  <div class="form-group form-group-text">
+                    <label for="property_management_fee">Property Management Fee <span class="info-btn" title="Enter as a % of annual rents the costs to manage your property. Professional management will insure better results in most cases."><i class="fal fa-info-circle"></i></span></label>
+                    <div class="input-group">
+                      <div class="input-group-prepend"><span class="input-group-text">%</span></div>
+                      <input id="property_management_fee" type="text" class="form-control" name="property-management-fee" value="10">
+                    </div>
+                  </div>
+                  <div class="form-group form-group-text">
+                    <label for="occupancy_rate">Occupancy Rate <span class="info-btn" title="Properties are rarely rented out 100% of the time. Often in between rentals, time is taken to redecorate, and to look for a new tenant."><i class="fal fa-info-circle"></i></span></label>
+                    <div class="input-group">
+                      <div class="input-group-prepend"><span class="input-group-text">%</span></div>
+                      <input id="occupancy_rate" type="text" class="form-control" name="occupancy-rate" value="90">
+                    </div>
+                  </div>
+                  <div class="form-group form-group-text">
+                    <label for="tax_rate_on_rental_profit">Tax rate on rental "profit" <span class="info-btn" title="If you have income from the rental it will be subject to taxation at your ordinary tax rate. Losses may be dedcutible also."><i class="fal fa-info-circle"></i></span></label>
+                    <div class="input-group">
+                      <div class="input-group-prepend"><span class="input-group-text">%</span></div>
+                      <input id="tax_rate_on_rental_profit" type="text" class="form-control" name="tax-rate-on-rental-profit" value="25">
+                    </div>
+                  </div>
+                  <div class="form-group form-group-text">
+                    <label for="effective_capital_gains_tax">Effective Capital Gains Tax <span class="info-btn" title="Any gain from sale will be taxed if property does not quality for primary residence exclusion."><i class="fal fa-info-circle"></i></span></label>
+                    <div class="input-group">
+                      <div class="input-group-prepend"><span class="input-group-text">%</span></div>
+                      <input id="effective_capital_gains_tax" type="text" class="form-control" name="effective-capital-gains-tax" value="15">
+                    </div>
+                  </div>
+                  <div class="form-group form-group-text">
+                    <label for="selling_costs">Selling Costs <span class="info-btn" title="Costs such as brokerage commsion or other selling costs as % of sales price."><i class="fal fa-info-circle"></i></span></label>
+                    <div class="input-group">
+                      <div class="input-group-prepend"><span class="input-group-text">%</span></div>
+                      <input id="selling_costs" type="text" class="form-control" name="selling-costs" value="6">
+                    </div>
+                  </div>
+                  <div class="form-group form-group-text">
+                    <label for="after_tax_reinvestment_rate">After-Tax Reinvestment Rate <span class="info-btn" title="Investment rate - Enter the rate of return you could have by investing in Bond/Shares OR if you have an outstanding loan, this is the loan rate assuming you use the proceeds from the sale of your property to pay off loans."><i class="fal fa-info-circle"></i></span></label>
+                    <div class="input-group">
+                      <div class="input-group-prepend"><span class="input-group-text">%</span></div>
+                      <input id="after_tax_reinvestment_rate" type="text" class="form-control" name="after-tax-reinvestment-rate" value="6">
+                    </div>
+                  </div>
+                  <div class="form-group form-group-text">
+                    <label for="annual_maintenance_costs">Annual Maintenance Costs <span class="info-btn" title="Costs as a % of home value for repairs, upkeep, etc."><i class="fal fa-info-circle"></i></span></label>
+                    <div class="input-group">
+                      <div class="input-group-prepend"><span class="input-group-text">%</span></div>
+                      <input id="annual_maintenance_costs" type="text" class="form-control" name="annual-maintenance-costs" value="1">
+                    </div>
+                  </div>
+                  <div class="form-group form-group-text">
+                    <label for="annual_change_in_rents">Annual Change In Rents <span class="info-btn" title="Annual Change in Rents: Expected annual rent increases."><i class="fal fa-info-circle"></i></span></label>
+                    <div class="input-group">
+                      <div class="input-group-prepend"><span class="input-group-text">%</span></div>
+                      <input id="annual_change_in_rents" type="text" class="form-control" name="annual-change-in-rents" value="4">
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="calc-form__controls">
+                <button class="calc-form__btn" href="#calcCarousel">
+									Previous
+								</button>
+                <button class="calc-form__btn" href="#calcCarousel">Next
+									</button>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <h3 class="calc-form__heading">Step 3 of 3</h3>
+              <h4 class="calc-form__sub">personal information</h4>
+              <div class="calc-form__container">
+                <div class="form-group form-group-text is-required">
+                  <label for="name">Name</label>
+                  <input id="name" type="text" class="form-control" name="name">
+                </div>
+                <div class="form-group form-group-email is-required">
+                  <label for="email">Email</label>
+                  <input id="email" type="email" class="form-control" name="email">
+                </div>
+                <div class="form-group form-group-phone is-required">
+                  <label for="phone">Phone</label>
+                  <input id="phone" type="tel" class="form-control" name="phone">
+                </div>
+                <div class="form-group form-group-address">
+                  <label for="address">Property Address</label>
+                  <input id="address" type="text" class="form-control" name="address">
+                </div>
+                <div class="form-group is-required"><label for="city">City</label>
+                  <input id="city" type="text" name="city" class="form-control" placeholder="">
+                </div>
+                <div class="form-group is-required"><label>State</label><select name="state" class="form-control">
+                    <option value=""></option>
+                    <option value="Alabama">Alabama</option>
+                    <option value="Alaska">Alaska</option>
+                    <option value="American Samoa (see also separate entry under AS)">American Samoa (see also separate entry under AS)</option>
+                    <option value="Arizona">Arizona</option>
+                    <option value="Arkansas">Arkansas</option>
+                    <option value="California">California</option>
+                    <option value="Colorado">Colorado</option>
+                    <option value="Connecticut">Connecticut</option>
+                    <option value="Delaware">Delaware</option>
+                    <option value="District of Columbia">District of Columbia</option>
+                    <option value="Florida">Florida</option>
+                    <option value="Georgia">Georgia</option>
+                    <option value="Guam (see also separate entry under GU)">Guam (see also separate entry under GU)</option>
+                    <option value="Hawaii">Hawaii</option>
+                    <option value="Idaho">Idaho</option>
+                    <option value="Illinois">Illinois</option>
+                    <option value="Indiana">Indiana</option>
+                    <option value="Iowa">Iowa</option>
+                    <option value="Kansas">Kansas</option>
+                    <option value="Kentucky">Kentucky</option>
+                    <option value="Louisiana">Louisiana</option>
+                    <option value="Maine">Maine</option>
+                    <option value="Maryland">Maryland</option>
+                    <option value="Massachusetts">Massachusetts</option>
+                    <option value="Michigan">Michigan</option>
+                    <option value="Minnesota">Minnesota</option>
+                    <option value="Mississippi">Mississippi</option>
+                    <option value="Missouri">Missouri</option>
+                    <option value="Montana">Montana</option>
+                    <option value="Nebraska">Nebraska</option>
+                    <option value="Nevada">Nevada</option>
+                    <option value="New Hampshire">New Hampshire</option>
+                    <option value="New Jersey">New Jersey</option>
+                    <option value="New Mexico">New Mexico</option>
+                    <option value="New York">New York</option>
+                    <option value="North Carolina">North Carolina</option>
+                    <option value="North Dakota">North Dakota</option>
+                    <option value="Northern Mariana Islands (see also separate entry under MP)">Northern Mariana Islands (see also separate entry under MP)</option>
+                    <option value="Ohio">Ohio</option>
+                    <option value="Oklahoma">Oklahoma</option>
+                    <option value="Oregon">Oregon</option>
+                    <option value="Pennsylvania">Pennsylvania</option>
+                    <option value="Puerto Rico (see also separate entry under PR)">Puerto Rico (see also separate entry under PR)</option>
+                    <option value="Rhode Island">Rhode Island</option>
+                    <option value="South Carolina">South Carolina</option>
+                    <option value="South Dakota">South Dakota</option>
+                    <option value="Tennessee">Tennessee</option>
+                    <option value="Texas">Texas</option>
+                    <option value="United States Minor Outlying Islands (see also separate entry under UM)">United States Minor Outlying Islands (see also separate entry under UM)</option>
+                    <option value="Utah">Utah</option>
+                    <option value="Vermont">Vermont</option>
+                    <option value="Virgin Islands, U.S. (see also separate entry under VI)">Virgin Islands, U.S. (see also separate entry under VI)</option>
+                    <option value="Virginia">Virginia</option>
+                    <option value="Washington">Washington</option>
+                    <option value="West Virginia">West Virginia</option>
+                    <option value="Wisconsin">Wisconsin</option>
+                    <option value="Wyoming">Wyoming</option>
+                  </select>
+                </div>
+                <div class="form-group form-group-comments">
+                  <label for="comments">Comments</label>
+                  <textarea id="comments" type="text" class="form-control" name="comments"></textarea>
+                </div>
+                <fieldset class="form-group form-group-services form-group-radio is-required">
+                  <legend for="property_management">Would you like us to send you information on our property management services?</legend>
+                  <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="property-management" id="property_management_0" value="Yes">
+                    <label class="form-check-label" for="property_management_0">Yes</label>
+                  </div>
+                  <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="property-management" id="property_management_1" value="No">
+                    <label class="form-check-label" for="property_management_1">No</label>
+                  </div>
+                </fieldset>
+                <div class="form-group form-group-hidden">
+                  <label for="results">Results</label>
+                  <input id="results" type="text" class="form-control" name="results">
+                </div>
+              </div>
+              <div class="calc-form__controls">
+                <button class="calc-form__btn" href="#calcCarousel">Previous</button>
+                <button id="calculate" type="submit" class="calc-form__btn">Get Results!</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+
+    </section>
+
+    <section class="calc-results">
+      <h2 class="calc-results__heading">Results</h2>
+      <h3 class="calc-results__value year_value">
+        If you <span id="rent_or_sell" class="calc-results__option">RENT</span> your property, you'll have <span id="have_value" class="calc-results__amount">$21,355</span> more wealth in <span id="inyear">5</span> years verses
+        <span id="rent_vs_sell">selling</span> your property today.
+      </h3>
+
+      <div id="graph" class="calc-results__plot">
+        <div id="legend">
+          <div class="legend legend--rent">Rent</div>
+          <div class="legend legend--sell">Sell</div>
+        </div>
+        <div id="chart">
+          </div>
+
+      </div>
+
+      <div class="calc-results__table">
+        <table id="results_table">
+          <thead>
+            <tr>
+              <th>Year</th>
+              <th>Rental Income</th>
+              <th>Mortgage Expense</th>
+              <th>Other Costs</th>
+              <th>Net Cash Flow</th>
+              <th>House Value</th>
+              <th>House Equity</th>
+              <th class="color_wealth">
+                Wealth (Rent Out)
+              </th>
+              <th>Wealth (Sell Now)</th>
+              <th class="color_diff">
+                Difference in Wealth<br> (Rent Out to Sell Now)
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr id="dt_row">
+              <td>1</td>
+              <td><span id="data_ri">-</span></td>
+              <td><span id="data_me">-</span></td>
+              <td><span id="data_oc">-</span></td>
+              <td><span id="data_nc">-</span></td>
+              <td><span id="data_hv">-</span></td>
+              <td><span id="data_he">-</span></td>
+              <td><span id="data_wro">-</span></td>
+              <td><span id="data_wsn">-</span></td>
+              <td><span id="data_diff">-</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+
+    </section>
+
+    <section id="calc-terms" class="text-center container">
+      <h3 class="mb-4">Terms and Conditions</h3>
+      <p>
+        This Rent Vs. Sell Calculator is provided by Copper Vine Property Management. By using the Rent Vs. Sell Calculator and clicking the “Calculate” button, you agree that the information and estimates provided are for general information
+        purposes and provided “as-is” without warranties of any kind, expressed or implied, including without limitation the warranties that it is free of defects, errors, viruses, merchantable and that it is fit for a particular purpose. Your
+        usage of the Rent Vs. Sell Calculator is at your own risk. Under no circumstances shall Copper Vine Property Management be liable for direct, indirect, incidental, special, or consequential damages, resulting from any aspect of your use
+        of the Rent Vs. Sell Calculator including but not limited to damages that arise from your inability to use the Rent Vs. Sell Calculator or the interruption, modification, or termination of the Rent Vs. Sell Calculator or any part thereof.
+      </p>
+    </section>
+
+  </div>
+
+
+  </article></main><footer class="site-footer" id="footer">
+  <div class="footer-lead">
+    <div><a href="index.html#home" aria-label="Copper Vine home"><img src="assets/footer/logo-footer.webp" alt="Copper Vine Property Management"></a>
+      <p>Managed by Neighbors.</p></div>
+    <address><strong>Westminster, Colorado</strong><a href="tel:3037507070">303.750.7070</a><a href="index.html#communities">Explore our Denver metro communities →</a></address>
+  </div>
+  <div class="footer-directory">
+    <section><h2>Owners</h2><a href="index.html#owners">Owner services</a><a href="property-management.html#owner-guarantees">Our guarantees</a><a href="property-management.html#rental-analysis">Free rental analysis</a><a href="https://coppervinepropertymanagement.rentvine.com/portals/owner/">Owner login</a></section>
+    <section><h2>Renters</h2><a href="westminster-homes-for-rent.html">Find a rental</a><a href="tenants.html">Resident resources</a><a href="https://coppervinepropertymanagement.rentvine.com/portals/resident/">Resident login</a></section>
+    <section><h2>Company</h2><a href="our-team.html">Meet the team</a><a href="agents.html">Agent referrals</a><a href="vendors.html">Vendors</a><a href="contact.html">Contact us</a></section>
+  </div>
+  <div class="footer-marks">
+    <div class="affiliation-marks"><img src="assets/footer/narpm.svg" alt="National Association of Residential Property Managers"><img src="assets/footer/eho.svg" alt="Equal Housing Opportunity"><a href="https://www.bbb.org/us/co/denver/profile/property-management/copper-vine-property-management-1296-90258764/#sealclick"><img src="assets/footer/bbb.png" alt="Copper Vine’s Better Business Bureau profile"></a></div>
+    <div class="social-marks"><a href="https://www.facebook.com/p/Copper-Vine-Property-Management-61579614155032/" aria-label="Copper Vine on Facebook"><img src="assets/footer/facebook.svg" alt=""></a><a href="https://www.instagram.com/coppervinepm" aria-label="Copper Vine on Instagram"><img src="assets/footer/instagram.svg" alt=""></a><a href="https://www.youtube.com/@CopperVinePM" aria-label="Copper Vine on YouTube"><img src="assets/footer/youtube.svg" alt=""></a><a href="https://www.linkedin.com/company/coppervinepropertymanagement" aria-label="Copper Vine on LinkedIn"><img src="assets/footer/linkedin.svg" alt=""></a></div>
+  </div>
+  <div class="footer-base"><a href="privacy-policy.html">Privacy policy</a><a href="terms-of-service.html">Terms of service</a><a href="sitemap.html">Sitemap</a><a href="#home">Back to top ↑</a></div>
+</footer></body></html>
+</body></html>

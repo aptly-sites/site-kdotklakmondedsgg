@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Virtual tour</title>
+<style>html,body,iframe{margin:0;width:100%;height:100%;border:0;display:block;background:#142d40}</style></head>
+<body><script>
+const id=new URLSearchParams(location.search).get('video');
+if (/^[\w-]{11}$/.test(id||'')){
+  const player=document.createElement('iframe');
+  player.title='Virtual tour';
+  player.allow='encrypted-media; picture-in-picture; fullscreen';
+  player.allowFullscreen=true;
+  player.referrerPolicy='strict-origin-when-cross-origin';
+  player.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=0&controls=1&playsinline=1';
+  document.body.append(player);
+}
+</script></body></html>

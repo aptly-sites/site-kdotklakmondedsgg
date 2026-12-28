@@ -13,6 +13,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Refresh blog from Aptly
+        env:
+          APTLY_API_KEY: ${{ secrets.APTLY_API_KEY }}
+        run: |
+          if [ -n "$APTLY_API_KEY" ]; then
+            python3 -m venv "$RUNNER_TEMP/journal-env"
+            "$RUNNER_TEMP/journal-env/bin/pip" install 'lxml>=5,<7'
+            "$RUNNER_TEMP/journal-env/bin/python" .github/journal/build.py
+          fi
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
         with:

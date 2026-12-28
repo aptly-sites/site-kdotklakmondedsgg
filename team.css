@@ -1,0 +1,79 @@
+.badge-wall {
+  max-width: 76rem;
+  margin: 3rem auto 6rem;
+  padding: 0 5%;
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  align-items: start;
+  gap: 2rem 0;
+}
+.team-badge {
+  position: relative;
+  min-width: 0;
+  padding: 3rem 6% 0;
+  border-top: 3px solid #8f6246;
+}
+.team-badge::before {
+  content: ""; position: absolute; left: calc(50% - .38rem); top: 0;
+  width: .76rem; height: 3.4rem; z-index: 1; pointer-events: none;
+  background: linear-gradient(to bottom,#214c40 75%,#ba9977 75%,#6b594b);
+  border-radius: 0 0 .3rem .3rem;
+}
+.team-badge details {
+  transform-origin: 50% 0; border: 1px solid #b5a18e; border-radius: .65rem;
+  background: #faf6eb; overflow: hidden; color: #183f34;
+  box-shadow: 0 .5rem 1.3rem #3726191a;
+}
+.team-badge summary { display: block; cursor: pointer; }
+.team-badge summary::-webkit-details-marker {display:none}
+.team-badge summary:focus-visible {outline:3px solid #a75a2d;outline-offset:-4px}
+.team-badge img {display:block;width:100%;aspect-ratio:4/4.3;object-fit:cover;object-position:center 25%;filter:grayscale(1);transition:filter .3s}
+.team-badge details:is(:hover,:focus-within,[open]) img {filter:none}
+.badge-caption,.badge-bio {display:grid;gap:.4rem;padding:1rem 1.2rem}
+.badge-caption {border-top:4px solid #ab7451}
+.badge-caption strong,.badge-bio h2 {font:400 clamp(1.35rem,2.2vw,2rem)/1.12 var(--font-heading)}
+.badge-caption small {text-decoration:underline;margin-top:.4rem}
+.team-badge details[open] summary img,.team-badge details[open] summary strong,.team-badge details[open] summary .badge-caption>span,.team-badge details[open] small {display:none}
+.team-badge details[open] .badge-caption::after {content:"Close profile";text-decoration:underline}
+.badge-bio {max-height:28rem;overflow:auto;line-height:1.55;overflow-wrap:anywhere}
+.badge-bio h2,.badge-bio p {margin:0 0 .5rem}
+.badge-bio a {color:#225344}
+@media (prefers-reduced-motion:no-preference) {
+  .team-badge:hover details:not([open]) {animation:badge-swing .8s ease-out}
+  .team-badge details[open] {animation:badge-turn .3s ease-out}
+  @keyframes badge-swing {20%{transform:rotate(2deg)}60%{transform:rotate(-1deg)}}
+  @keyframes badge-turn {from{transform:perspective(800px) rotateY(-30deg)}}
+}
+@media(max-width:800px){.badge-wall{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.badge-wall{grid-template-columns:1fr;max-width:24rem}}
+
+/* Everything a client would restyle: colours, the font, the two radii. Sizes of the badge live in src/lib/geometry.ts. */
+#lanyard-team {
+  --color-bg: #f5f2eb; /* the wall behind the line */
+  --color-badge: #ffffff; /* badge frame */
+  --color-panel: #f3f3f5; /* inner panel: the field under the portrait, the bio plate on the back */
+  --color-ink: #19382f; /* names, the line, the button */
+  --color-soft: #4a4a50; /* bio text */
+  --color-muted: #8c8c92; /* secondary text */
+  --color-dot: #1a1a1a; /* halftone dots and the dot pattern */
+  --color-accent: #996342; /* clips, focus ring, link hover, a few dots of the pattern */
+  --color-hair: rgba(23, 23, 26, 0.08); /* hairlines between links */
+  --color-shadow: rgba(20, 20, 30, 0.2); /* the badge's shadow on the wall */
+
+  --font-sans: var(--font-body);
+
+  --radius-badge: 28px;
+  --radius-panel: 20px;
+}
+
+#lanyard-team:not(:empty) {width:min(100%,74rem);aspect-ratio:1000/960;margin:auto}
+.badge-wall[hidden] {display:none}
+.team-badge:target {scroll-margin-top:8rem}
+@media(max-width:720px){#lanyard-team:not(:empty){aspect-ratio:580/1380}}
+
+.company-story {width:min(90%,70rem);margin:clamp(3rem,6vw,6rem) auto;color:#19382f}
+.company-story h2 {max-width:24ch;margin:0 0 1.25rem;font:400 clamp(2.15rem,4.6vw,4rem)/1.06 var(--font-heading);text-wrap:balance}
+.company-story p {max-width:70ch;line-height:1.65}
+.company-perspectives {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:2rem;margin-top:2.5rem}
+.company-perspectives section {border-top:2px solid #996342;padding-top:1rem}
+.company-perspectives h3 {margin:0;font:400 1.6rem/1.15 var(--font-heading)}

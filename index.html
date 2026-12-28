@@ -1,10 +1,17 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#142e3a"><title>Copper Vine | Denver Metro Property Management</title><link rel="stylesheet" href="homepage.css"><script defer src="assets/vendor/gsap.min.js"></script><script defer src="assets/vendor/ScrollTrigger.min.js"></script><script defer src="cabin-player.js"></script><link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css"><script defer src="assets/vendor/leaflet/leaflet.js"></script><script defer src="navigation.js"></script><script defer src="homepage.js"></script></head><body>
-<header><a href="#home" aria-label="Copper Vine home"><img src="assets/copper-vine.webp" alt="Copper Vine"></a><button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" type="button">Menu ☰</button><nav id="primary-nav" aria-label="Primary"><a href="owners.html">Owners</a><a href="#residents">Residents</a>
-  <a href="https://www.coppervinepropertymanagement.com/vendors">Vendors</a>
-  <a href="https://www.coppervinepropertymanagement.com/agents">Agents</a>
-  <a href="https://www.coppervinepropertymanagement.com/about">Company</a>
-  <a class="navcta" href="https://www.coppervinepropertymanagement.com/westminster-homes-for-rent">Find a rental ↗</a>
-  <details class="login-menu"><summary>Login</summary><div>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#142e3a"><title>Copper Vine | Denver Metro Property Management</title><link rel="stylesheet" href="homepage.css"><script defer src="assets/vendor/gsap.min.js"></script><script defer src="assets/vendor/ScrollTrigger.min.js"></script><script defer src="cabin-player.js"></script><link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css"><script defer src="assets/vendor/leaflet/leaflet.js"></script><script defer src="spotlight.js"></script><script defer src="navigation.js"></script><script defer src="rental-analysis.js"></script><script defer src="homepage.js"></script><script defer src="community-map.js"></script><script defer src="owner-stories.js"></script></head><body>
+<header><a href="#home" aria-label="Copper Vine home"><img src="assets/copper-vine.webp" alt="Copper Vine"></a><button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" type="button">Menu ☰</button><nav id="primary-nav" aria-label="Primary"><details class="nav-menu owners-menu" name="primary-dropdown"><summary>Owners</summary><div>
+    <a href="property-management.html">Overview</a>
+    <a href="property-management.html#plan-pricing">Pricing</a>
+    <a href="property-management.html#owner-calculators">Calculators</a>
+    <a href="property-management.html#owner-faq">FAQs</a>
+    <a href="property-management.html#rental-analysis">Rental Analysis</a>
+    <a href="owners.html">Existing Owners</a>
+  </div></details><a href="tenants.html">Residents</a>
+  <a href="vendors.html">Vendors</a>
+  <a href="agents.html">Agents</a>
+  <details class="nav-menu" name="primary-dropdown"><summary>Company</summary><div><a href="our-team.html">Team</a><a href="/blog/">Blog</a><a href="contact.html">Contact Us</a><a href="careers.html">Careers</a></div></details>
+  <a class="navcta" href="westminster-homes-for-rent.html">Find a rental ↗</a>
+  <details class="login-menu nav-menu" name="primary-dropdown"><summary>Login</summary><div>
     <a href="https://coppervinepropertymanagement.rentvine.com/portals/owner/">Owner portal</a>
     <a href="https://coppervinepropertymanagement.rentvine.com/portals/resident/">Resident portal</a>
     <a href="https://portal.getaptly.com/kDoTkLAKmonDedSGG/applicant/home/login">Applicant login</a>
@@ -29,7 +36,7 @@
       <h3 id="owner-heading">Looking for a property manager?</h3>
       <p>From pricing your rental to coordinating repairs, our Denver metro team handles the day-to-day work of caring for your home.</p>
       <div class="card-actions"><a class="primary-action" href="#management-services">Explore owner services <span>↓</span></a>
-      <div class="secondary-actions"><a href="https://www.coppervinepropertymanagement.com/contact">Talk to our team</a><a href="https://www.coppervinepropertymanagement.com/rent-sell-calculator">Rent or sell calculator</a><a href="https://coppervinepropertymanagement.rentvine.com/portals/owner/">Owner portal</a></div></div>
+      <div class="secondary-actions"><a href="contact.html">Talk to our team</a><a href="rent-sell-calculator.html">Rent or sell calculator</a><a href="https://coppervinepropertymanagement.rentvine.com/portals/owner/">Owner portal</a></div></div>
     </section>
     <section class="owner-performance" id="owner-performance" aria-labelledby="performance-title" hidden>
       <div class="performance-intro">
@@ -50,13 +57,13 @@
       <ul class="performance-credentials" aria-label="Profile credentials"><li>Tech enabled</li><li>NARPM membership</li><li>Asset manager</li><li>Financial trust</li></ul>
       <div class="performance-footer">
         <p>Independently verified by <strong>PropertyManagement.com</strong></p>
-        <div><a class="button" href="https://www.coppervinepropertymanagement.com/westminster-property-management">Schedule a call ↗</a>
+        <div><a class="button" href="property-management.html">Schedule a call ↗</a>
         <a href="https://propertymanagement.com/property-manager/copper-vine-property-management-westminster-co">View profile ↗</a></div>
       </div>
     </section>
 <section class="management-services" id="management-services" hidden aria-labelledby="management-heading">
   <h2 id="management-heading">Property management services</h2>
-  <div class="management-grid">
+  <div class="management-grid" data-spotlight-grid>
     <article class="service-card">
       <img loading="lazy" src="assets/marketing.webp" alt="">
       <div><h3>Property marketing</h3>
@@ -111,7 +118,7 @@
       <img class="plate" src="assets/plate-residents.jpg" alt="Residents, Colorado">
       <h3 id="resident-heading">Looking for your next home?</h3>
       <p>Explore available rentals across the Denver metro and find a place that fits your life. Already live with us? Your resident portal is right here.</p>
-      <div class="card-actions"><a class="primary-action" href="https://www.coppervinepropertymanagement.com/westminster-homes-for-rent">Browse available rentals <span>↗</span></a>
+      <div class="card-actions"><a class="primary-action" href="westminster-homes-for-rent.html">Browse available rentals <span>↗</span></a>
       <div class="secondary-actions"><a href="https://coppervinepropertymanagement.rentvine.com/portals/resident/">Resident portal</a></div></div>
     </section>
     <section class="client-reviews" id="client-reviews" aria-labelledby="reviews-title">
@@ -139,7 +146,7 @@
       <button class="city-card" type="button" data-lat="39.868" data-lon="-104.9719" aria-pressed="false" style="--city-image:url(assets/cities/thornton.jpg)">Thornton</button>
       <button class="city-card" type="button" data-lat="39.9205" data-lon="-105.0867" aria-pressed="false" style="--city-image:url(assets/cities/broomfield.jpg)">Broomfield</button>
       <button class="city-card" type="button" data-lat="39.9853" data-lon="-104.8205" aria-pressed="false" style="--city-image:url(assets/cities/brighton.jpg)">Brighton</button>
-      <a class="city-rentals" href="https://www.coppervinepropertymanagement.com/westminster-homes-for-rent">See all available homes ↗</a>
+      <a class="city-rentals" href="westminster-homes-for-rent.html">See all available homes ↗</a>
     </div>
   </div>
 </section>
@@ -148,7 +155,7 @@
       <p>Request a free rental analysis from Copper Vine. Our Westminster team can help you compare nearby rentals, decide what to prepare before listing, and set an asking rent for your home.</p>
       <p>Prefer to talk? <a href="tel:3037507070">303.750.7070</a></p>
     </div>
-    <form class="analysis-form" method="dialog">
+    <form class="analysis-form" method="post" action="/api/owner-lead"><label hidden>Website<input name="website" tabindex="-1" autocomplete="off"></label>
       <fieldset><legend>Your property</legend>
         <label class="wide">Rental property address<input name="address" autocomplete="street-address" maxlength="300" required placeholder="Street, unit, city, CO and ZIP"></label>
         <label class="wide">Property type<select name="propertyType" required><option value="">Select an option</option><option>Single-family home</option><option>Condo</option><option>Townhouse</option><option>Apartment or studio</option><option>Duplex</option><option>Triplex</option><option>Apartment complex</option><option>Other</option></select></label>
@@ -180,12 +187,12 @@
   </div>
   <div class="footer-directory">
     <section><h2>Owners</h2><a href="#owners">Owner services</a><a href="#owner-guarantees">Our guarantees</a><a href="#rental-analysis">Free rental analysis</a><a href="https://coppervinepropertymanagement.rentvine.com/portals/owner/">Owner login</a></section>
-    <section><h2>Renters</h2><a href="https://www.coppervinepropertymanagement.com/westminster-homes-for-rent">Find a rental</a><a href="#residents">Resident resources</a><a href="https://coppervinepropertymanagement.rentvine.com/portals/resident/">Resident login</a></section>
-    <section><h2>Company</h2><a href="https://www.coppervinepropertymanagement.com/our-team">Meet the team</a><a href="https://www.coppervinepropertymanagement.com/agents">Agent referrals</a><a href="https://www.coppervinepropertymanagement.com/vendors">Vendors</a><a href="https://www.coppervinepropertymanagement.com/contact">Contact us</a></section>
+    <section><h2>Renters</h2><a href="westminster-homes-for-rent.html">Find a rental</a><a href="tenants.html">Resident resources</a><a href="https://coppervinepropertymanagement.rentvine.com/portals/resident/">Resident login</a></section>
+    <section><h2>Company</h2><a href="our-team.html">Meet the team</a><a href="agents.html">Agent referrals</a><a href="vendors.html">Vendors</a><a href="contact.html">Contact us</a></section>
   </div>
   <div class="footer-marks">
     <div class="affiliation-marks"><img src="assets/footer/narpm.svg" alt="National Association of Residential Property Managers"><img src="assets/footer/eho.svg" alt="Equal Housing Opportunity"><a href="https://www.bbb.org/us/co/denver/profile/property-management/copper-vine-property-management-1296-90258764/#sealclick"><img src="assets/footer/bbb.png" alt="Copper Vine’s Better Business Bureau profile"></a></div>
     <div class="social-marks"><a href="https://www.facebook.com/p/Copper-Vine-Property-Management-61579614155032/" aria-label="Copper Vine on Facebook"><img src="assets/footer/facebook.svg" alt=""></a><a href="https://www.instagram.com/coppervinepm" aria-label="Copper Vine on Instagram"><img src="assets/footer/instagram.svg" alt=""></a><a href="https://www.youtube.com/@CopperVinePM" aria-label="Copper Vine on YouTube"><img src="assets/footer/youtube.svg" alt=""></a><a href="https://www.linkedin.com/company/coppervinepropertymanagement" aria-label="Copper Vine on LinkedIn"><img src="assets/footer/linkedin.svg" alt=""></a></div>
   </div>
-  <div class="footer-base"><a href="https://www.coppervinepropertymanagement.com/privacy-policy">Privacy policy</a><a href="https://www.coppervinepropertymanagement.com/terms-of-service">Terms of service</a><a href="https://www.coppervinepropertymanagement.com/sitemap">Sitemap</a><a href="#home">Back to top ↑</a></div>
+  <div class="footer-base"><a href="privacy-policy.html">Privacy policy</a><a href="terms-of-service.html">Terms of service</a><a href="sitemap.html">Sitemap</a><a href="#home">Back to top ↑</a></div>
 </footer></body></html>
