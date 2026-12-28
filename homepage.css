@@ -405,3 +405,19 @@ nav.breadcrumbs { position:static; display:block; width:100%; padding:.85rem 5vw
 .breadcrumbs [aria-current] { font-weight:600; }
 
 .owners-menu > div { left:0; right:auto; }
+
+/* Reserve the incoming content area and rotate only the Copper Vine flower. */
+.vine-loading:not([hidden]) {
+  position:relative; display:grid; place-items:center; grid-column:1 / -1;
+  min-height:clamp(12rem,32vh,24rem); margin:1rem 0;
+  border-radius:.75rem; background:linear-gradient(115deg,#f0eee8,#f8f7f3,#f0eee8);
+}
+.vine-loading::before {
+  content:""; width:3rem; height:3rem;
+  background:url("assets/copper-vine-mark.png") center / contain no-repeat;
+  animation:vine-flower-turn 2.4s linear infinite;
+}
+.vine-loading > span {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#listing-status.vine-loading:not([hidden]) ~ #listing-layout {display:none}
+@keyframes vine-flower-turn {to {transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce) {.vine-loading::before {animation:none}}

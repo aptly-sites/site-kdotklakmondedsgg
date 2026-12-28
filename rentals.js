@@ -1,9 +1,10 @@
 (() => {
   const company = 'kDoTkLAKmonDedSGG';
   const portal = 'https://portal.getaptly.com/search/' + company + '/';
-  const searchPage = 'westminster-homes-for-rent.html';
+  const searchPage = 'homes-for-rent.html';
   const $ = id => document.getElementById(id);
   const form = $('rental-filters');
+  const market = form?.dataset.market;
   const params = new URLSearchParams(location.search);
   function savedIds(key){
     try{return JSON.parse(sessionStorage.getItem('cv-'+key)||'[]').filter(id=>typeof id==='string');}catch{return [];}
@@ -13,7 +14,7 @@
   }
   try{sessionStorage.removeItem('cv-compare');}catch{/* Storage may be disabled. */}
   const recent=savedIds('recent');
-  let homes = [], visible = [], map, markers, mapMode = false;
+  let availableCities = [], homes = [], visible = [], map, markers, mapMode = false;
   function node(tag, text, cls) {
     const item = document.createElement(tag);
     if (text != null) item.textContent = text;
@@ -45,7 +46,7 @@
   }
   const cityLine = h => [h.city,h.region,h.zip].filter(Boolean).join(' ');
   const facts = h => [h.beds!=null && h.beds+' beds',h.baths!=null && h.baths+' baths',h.area!=null && h.area.toLocaleString()+' sq ft'].filter(Boolean);
-  function detailUrl(h) {const p = new URLSearchParams(location.search);p.set('id',h.id);return 'rental-detail.html?'+p;}
+  function detailUrl(h) {const p = new URLSearchParams(location.search);if(market)p.set('from',market.toLowerCase());p.set('id',h.id);return 'rental-detail.html?'+p;}
   function listingShareUrl(h){return location.protocol==='file:'?'https://portal.getaptly.com/'+company+'/applicant/listing/'+encodeURIComponent(h.id)+'/':new URL('rental-detail.html?id='+encodeURIComponent(h.id),location.href).href;}
   function actions(h) {
     const row=node('div',null,'actions');
@@ -326,6 +327,10 @@
   }
   function renderSearch(){
     const v=Object.fromEntries(new FormData(form)),q=v.q.trim().toLowerCase();
+    const roomLabels=[v.beds && v.beds+'+ beds',v.baths && v.baths+'+ baths'].filter(Boolean);
+    $('rooms-value').textContent=roomLabels.join(' · ')||'Any';
+    const minRent=v.min && money(Number(v.min)),maxRent=v.max && money(Number(v.max));
+    $('price-value').textContent=minRent && maxRent ? minRent+' – '+maxRent : minRent ? minRent+'+' : maxRent ? 'Up to '+maxRent : 'Any';
     visible=homes.filter(h=>(!q || [h.title,h.street,cityLine(h)].join(' ').toLowerCase().includes(q)) && (!v.city||v.city.toLowerCase()===h.city.toLowerCase()) &&
       (!v.min||(h.price!=null&&h.price>=+v.min)) && (!v.max||(h.price!=null&&h.price<=+v.max)) && (!v.beds||h.beds>=+v.beds) && (!v.baths||h.baths>=+v.baths));
     if(v.sort)visible.sort((a,b)=>a.price==null?1:b.price==null?-1:(a.price-b.price)*(v.sort==='asc'?1:-1));
@@ -337,7 +342,12 @@
     for(const key of ['min','max']){const slider=form.elements[key+'Slider'];slider.disabled=!prices.length;slider.min=Number.isFinite(low)?low:0;slider.max=high;slider.value=v[key]||(key==='min'?slider.min:slider.max);delete v[key+'Slider'];}
     const url=new URL(location.href);for(const [k,val] of Object.entries(v)){if(val)url.searchParams.set(k,val);else url.searchParams.delete(k);}if(url.href!==location.href)history.replaceState(null,'',url);
     $('result-count').textContent=visible.length+' '+(visible.length===1?'home':'homes');const list=$('rental-cards');cardEvents?.abort();cardEvents=new AbortController();list.replaceChildren(...visible.map(card));
-    if(!visible.length)list.append(node('p','No available properties.'),link('Search all our listings',searchPage));fitMap();renderDeck();
+    if(market && !visible.length){
+      const status=$('listing-status');
+      status.replaceChildren(homes.length ? `No ${market} homes match these filters. ` : `There are currently no available homes in ${market}. `,link('Browse Denver-area rentals',searchPage));
+      status.hidden=false;
+    }else $('listing-status').hidden=true;
+    if(!visible.length && !market)list.append(node('p',market ? 'No Westminster homes match your search right now.' : 'No available properties.'),link('Search all our listings',searchPage));fitMap();renderDeck();
   }
   function setupFilterDrawer(){
     const compact=matchMedia('(max-width:1160px)');
@@ -369,14 +379,28 @@
     compact.addEventListener('change',resize);resize();
   }
   function search(){
-    for(const city of [...new Set(homes.map(h=>h.city).filter(Boolean))].sort())form.elements.city.add(new Option(city,city));
+    if(market) params.delete('city');
+    for(const city of availableCities.filter(city=>!market || city.toLowerCase()!==market.toLowerCase()))form.elements.city.add(new Option(city,city));
     if(params.get('city')&&![...form.elements.city.options].some(x=>x.value.toLowerCase()===params.get('city').toLowerCase()))form.elements.city.add(new Option(params.get('city'),params.get('city')));
-    for(const [k,values] of [['beds',[1,2,3,4,5]],['baths',[1,1.5,2,3,4]]])values.forEach(n=>form.elements[k].add(new Option(n+'+',n)));
     for(const key of ['q','city','min','max','beds','baths','sort'])if(params.has(key)){const el=form.elements[key];el.value=key==='city'?[...el.options].find(o=>o.value.toLowerCase()===params.get(key).toLowerCase())?.value:params.get(key);}
     setupFilterDrawer();
     form.hidden=false;$('result-tools').hidden=false;
-    form.oninput=e=>{if(e.target.type==='range'){const key=e.target.name==='minSlider'?'min':'max';form.elements[key].value=e.target.value;const other=key==='min'?'max':'min';if(form.elements[other].value && (key==='min'?+form.elements.min.value>+form.elements.max.value:+form.elements.max.value<+form.elements.min.value))form.elements[other].value=e.target.value;}renderSearch();};
-    const priceMenu=form.querySelector('.rent-price');document.addEventListener('click',e=>{if(!priceMenu.contains(e.target))priceMenu.open=false;});priceMenu.onkeydown=e=>{if(e.key==='Escape'){priceMenu.open=false;priceMenu.querySelector('summary').focus();}};form.onsubmit=e=>{e.preventDefault();renderSearch();};form.onreset=()=>setTimeout(renderSearch);$('compare').disabled=homes.length<2;$('compare').onclick=()=>chooseHomes();$('map-toggle').onclick=()=>toggleMap(!mapMode);bindDeck();renderSearch();
+    form.oninput=e=>{
+      if(market && e.target.name==='city' && e.target.value!==market){
+        const next=new URL(searchPage,location.href);
+        for(const [key,value] of new FormData(form))if(value && !key.endsWith('Slider'))next.searchParams.set(key,value);
+        location.assign(next.href);return;
+      }
+      if(e.target.type==='range'){const key=e.target.name==='minSlider'?'min':'max';form.elements[key].value=e.target.value;const other=key==='min'?'max':'min';if(form.elements[other].value && (key==='min'?+form.elements.min.value>+form.elements.max.value:+form.elements.max.value<+form.elements.min.value))form.elements[other].value=e.target.value;}renderSearch();};
+    for(const menu of form.querySelectorAll('.rent-price')){
+      document.addEventListener('click',event=>{if(!menu.contains(event.target))menu.open=false;});
+      menu.onkeydown=event=>{
+        if(event.key==='Escape' && menu.open){
+          event.preventDefault();menu.open=false;menu.querySelector('summary').focus();
+        }
+      };
+    }
+    form.onsubmit=e=>{e.preventDefault();renderSearch();};form.onreset=()=>setTimeout(renderSearch);$('compare').disabled=homes.length<2;$('compare').onclick=()=>chooseHomes();$('map-toggle').onclick=()=>toggleMap(!mapMode);bindDeck();renderSearch();
   }
   function photoViewer(h, initial, opener){
     const d=dialog(h.street+' photos');d.classList.add('photo-room');
@@ -582,7 +606,7 @@
   }
   async function detail(){
     const root=$('rental-detail');let h=homes.find(x=>x.id===params.get('id'));
-    params.delete('id');const back=searchPage+(params.size?'?'+params:'');$('back-rentals').href=back;
+    params.delete('id');const origin=['westminster','arvada','thornton','broomfield','brighton'].includes(params.get('from'))?params.get('from')+'-homes-for-rent.html':searchPage;params.delete('from');const back=origin+(params.size?'?'+params:'');$('back-rentals').href=back;
     if(!h){root.append(node('h1','This home is unavailable'),link('Browse available rentals',back));return;}
     $('listing-status').hidden=false;
     try{
@@ -649,7 +673,9 @@
     schools.prepend(node('small','Learn about the area'));
     schools.append(node('p','Explore schools within five miles of this home, including neighboring communities. Confirm attendance boundaries and enrollment availability with the school district.'),schoolList);
     async function loadSchools(){
-      schoolList.textContent='Finding nearby schools…';
+      schoolList.classList.add('vine-loading');
+      schoolList.setAttribute('role','status');
+      schoolList.replaceChildren(node('span','Finding nearby schools…'));
       try{
         const response=await fetch('https://app.getaptly.com/api/portal/schools/'+encodeURIComponent(h.id)+'?limit=50',{signal:AbortSignal.timeout(8000)});
         if(!response.ok)throw Error();
@@ -659,6 +685,7 @@
         if(!nearby.length)schoolList.append(node('p','No schools reported within five miles.'));
         else schoolMap(schoolList,h,nearby);
       }catch{schoolList.replaceChildren('School information is unavailable. ',button('Retry',loadSchools));}
+      finally{schoolList.classList.remove('vine-loading');schoolList.removeAttribute('role');}
     }
     loadSchools();
     aside.id='costs';aside.append(node('h2',money(h.price)),node('p','Monthly base rent'));
@@ -686,11 +713,14 @@
   }
   async function load(){
     const status=$('listing-status');
+    status.classList.add('vine-loading');
+    status.replaceChildren(node('span',form?'Finding available homes…':'Loading listing details…'));
     try{const response=await fetch('https://app.getaptly.com/api/portal/listings/'+company,{signal:AbortSignal.timeout(15000)});if(!response.ok)throw Error();const payload=await response.json();if(!Array.isArray(payload.data))throw Error();
       homes=payload.data.filter(h=>h._id&&h.publishedForRent!==false).map(normalize);
-    }catch{status.replaceChildren('We couldn’t load the available homes. ',button('Try again',()=>{status.textContent='Loading homes…';load();}),link('Browse on Aptly',portal));return;}
-    status.hidden=true;if(form)search();else detail();
+      availableCities=[...new Set(homes.map(h=>h.city).filter(Boolean))].sort();
+      if(market) homes=homes.filter(h=>h.city.trim().toLowerCase()===market.toLowerCase() && ['co','colorado'].includes(h.region.trim().toLowerCase()));
+    }catch{status.classList.remove('vine-loading');status.replaceChildren('We couldn’t load the available homes. ',button('Try again',load),link('Browse on Aptly',portal));return;}
+    status.hidden=true;if(form){status.classList.remove('vine-loading');initMap();search();}else await detail();
   }
-  if(form)initMap();
   load();
 })();

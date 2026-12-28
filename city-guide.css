@@ -1,0 +1,54 @@
+.city-guide{color:#183e34;background:#f7f4eb}
+.city-guide .guide-width{width:min(88%,78rem);margin-inline:auto}
+.guide-postcard{background:linear-gradient(90deg,#102c26f5 0%,#152e28cf 36%,#152e2800 73%),var(--city-art,url(assets/cities/westminster.jpg)) center 44%/cover;color:#fff9ed;padding:clamp(9rem,16vw,16rem) 0 clamp(4rem,7vw,8rem)}
+.postcard-copy{max-width:40rem}.postcard-copy h1{font:400 clamp(3.3rem,7.2vw,8rem)/.99 var(--font-heading);letter-spacing:-.045em;margin:0}
+.postcard-copy h1 span{font-size:.51em;letter-spacing:-.02em;color:#f5dcb3}.postcard-copy p{font-size:clamp(1rem,1.45vw,1.3rem);max-width:44ch}
+.guide-action{display:inline-block;background:#faf3e6;color:#173e33;border-radius:2rem;padding:.8rem 1.35rem;font-weight:650;margin-top:.6rem}
+.city-guide .breadcrumbs{margin-inline:0;padding-inline:0}
+.guide-block{padding-block:clamp(2.75rem,5.5vw,5.5rem)}.city-guide h2{font:400 clamp(2.15rem,4.5vw,4.4rem)/1.04 var(--font-heading);letter-spacing:-.035em;margin:0 0 1rem}.city-guide h3{font:400 1.65rem/1.15 var(--font-heading);margin:0}
+.guide-lead{max-width:66ch;font-size:1.12rem;line-height:1.6}.market-stats,.guide-places,.guide-plans,.guide-services{display:grid;gap:1.3rem;margin:2rem 0 1rem}
+.market-stats,.guide-places{grid-template-columns:repeat(3,minmax(0,1fr))}.market-stats div{border-top:3px solid #b68251;padding:1.25rem 0;display:flex;flex-direction:column-reverse}.market-stats dd,.guide-plans strong{margin:0;font:400 clamp(2.8rem,4vw,4.6rem)/1.2 var(--font-heading)}.source-note{font-size:.88rem}.source-note a,.guide-link,.guide-places a,.guide-questions a{text-decoration:underline;text-underline-offset:.18em}
+.guide-band{background:#e8dfca}.guide-plans{grid-template-columns:repeat(2,minmax(0,1fr))}.guide-plans article,.guide-places article{padding:clamp(1.3rem,2.8vw,2.5rem);background:#fffdf6;border:1px solid #d6ccba;border-radius:1rem}.guide-plans strong{display:block;color:#885332;margin:.75rem 0}.guide-places article{display:flex;flex-direction:column}.guide-places a{margin-top:auto}
+.guide-service{background:#14382e;color:#fff8ed}.guide-services{grid-template-columns:repeat(4,minmax(0,1fr))}.guide-services img{width:100%;aspect-ratio:1.45;object-fit:cover;border-radius:.8rem;margin-bottom:1rem}.guide-services p{color:#ede8db}
+.guide-questions{display:grid;grid-template-columns:1fr 1.3fr;gap:3rem}.guide-questions details{padding:1rem 0;border-bottom:1px solid #c9beab}.guide-questions summary{cursor:pointer;font-weight:650}
+.city-guide>.rental-analysis{margin-top:0}.city-guide .analysis-intro p{margin:1rem 0}
+@media(max-width:760px){.city-guide .guide-width{width:90%}.guide-postcard{background-image:linear-gradient(0deg,#102c26f5,#102c2690 60%,transparent),var(--city-art,url(assets/cities/westminster.jpg));padding-top:13rem}.market-stats,.guide-places,.guide-plans,.guide-questions{grid-template-columns:1fr;gap:.75rem}.market-stats div{flex-direction:row-reverse;justify-content:space-between;align-items:center;padding:.6rem 0}.guide-services{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:450px){.guide-services{grid-template-columns:1fr}}
+
+.city-guide .housing-benchmark{margin-top:2.5rem}
+.city-guide #owner-calculators{width:min(88%,78rem);margin:clamp(3rem,6vw,6rem) auto}
+
+.rent-breakdown {width:100%; border-collapse:collapse; color:inherit}
+.rent-breakdown caption {text-align:left; font-weight:700; padding:1rem 0}
+.rent-breakdown th,.rent-breakdown td {text-align:right; padding:.7rem .5rem; border-bottom:1px solid #d9d4c8; font-variant-numeric:tabular-nums}
+.rent-breakdown th:first-child {text-align:left}
+.rent-breakdown thead th {background:#183e34; color:#fff}
+.rent-breakdown tbody tr:nth-child(even) {background:#ebe6da}
+
+#market.guide-block {padding-top:0}
+#market .guide-lead {max-width:none;margin-bottom:1.5rem}
+
+.weather-engraving {display:block;width:3.5rem;height:3.5rem;margin:.45rem 0}
+.guide-places .local-photo {background:linear-gradient(0deg,rgba(12,31,25,.96),rgba(12,31,25,.80) 58%,rgba(12,31,25,.12)),var(--place-photo) center/cover;color:#fffaf0;min-height:19rem;justify-content:flex-end;padding-top:6rem}
+.local-photo p {margin:.75rem 0 1rem}
+.guide-places .local-photo a {margin-top:0;color:white}
+
+.westminster-hero .renter-hero-line {font:400 clamp(1.35rem,2.7vw,2.4rem)/1.15 var(--font-heading);margin:1rem 0 .5rem}
+#renter-budget {margin:0;padding:clamp(1.2rem,3vw,2rem);background:#ece5d6;border-radius:1rem;display:grid;gap:1rem}
+#renter-budget h3,#renter-budget p {margin:0}
+#renter-budget label,#renter-budget output {display:grid;gap:.35rem}
+#renter-budget label {font-weight:650}
+#renter-budget :is(input,select) {width:100%;box-sizing:border-box;padding:.75rem;border:1px solid #9aaba1;border-radius:.45rem;color:#183e34;background:white;font:inherit}
+#renter-budget output {border-top:1px solid #b8b5a6;padding-top:1rem}
+
+.budget-action {display:inline-flex;align-items:center;justify-content:center;gap:.6rem;border:0;border-radius:.55rem;background:#174638;color:white;font:inherit;font-weight:650;padding:.7rem 1rem;cursor:pointer;text-decoration:none}
+#open-budget {margin-top:1rem}
+#budget-dialog {position:fixed;box-sizing:border-box;inset:0;margin:auto;padding:0;width:min(32rem,94vw);max-height:90dvh;overflow:auto;border:0;border-radius:1rem;color:#183e34;background:#ece5d6}
+#budget-dialog::backdrop {background:#10261ec4}
+#budget-dialog h3 {padding-right:2rem}
+.budget-close {position:absolute;top:.6rem;right:.6rem;width:2rem;height:2rem;border:0;background:transparent;color:inherit;font-size:1.55rem;cursor:pointer}
+#budget-listings[hidden] {display:none}
+
+.commute-icon {display:block;width:2.5rem;height:2.5rem;margin-bottom:.45rem}
+#transportation .housing-benchmark {display:flex;align-items:center;gap:.65rem}
+#transportation .housing-benchmark .commute-icon {margin:0;flex:none}

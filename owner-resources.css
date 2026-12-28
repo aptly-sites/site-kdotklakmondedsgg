@@ -29,7 +29,7 @@
 .resource-copy iframe { width:100%; border:0; }
 
 .agent-layout.vendor-layout > .resource-hero { min-height:clamp(25rem,37vw,35rem); background-image: linear-gradient(0deg,#0f201ce8,transparent 72%),url("assets/vendor-horse-sunset.jpg"); background-position: center, center top; }
-.agent-referral-hero { background-image: linear-gradient(0deg,#0f201ce8,transparent 72%),url("assets/coors-field-panorama.jpg"); background-position: center, 47% top; }
+.agent-layout > .resource-hero.agent-referral-hero { min-height:clamp(25rem,35vw,33rem); background-image: linear-gradient(0deg,#0f201ce8,transparent 72%),url("assets/coors-field-panorama.jpg"); background-position: center, 47% top; }
 
 :is(#agent-referral, #vendor-application) {display:grid;gap:1rem;background:#fffcf6;border:1px solid #ccc7b9;border-radius:.5rem;padding:clamp(1rem,4vw,3rem)}
 :is(#agent-referral, #vendor-application) h2 {margin:0}
@@ -153,3 +153,19 @@ button.featured-photo{z-index:2}
 .resource-hero.pricing-hero { min-height: 0; padding: clamp(7rem,12vw,11rem) 5vw 2rem; }
 .guarantee-landing { padding-top: clamp(6rem,9vw,9rem); }
 .guarantee-landing h1 { font: 400 clamp(2.25rem,4.7vw,4.75rem)/1.04 var(--font-heading); margin: 0 0 1rem; }
+
+.resource-hero.westminster-hero{background:linear-gradient(90deg,#152e28ed,#152e2899 45%,transparent 85%),var(--city-art,url("assets/cities/westminster.jpg")) center 48%/cover;min-height:clamp(24rem,40vw,38rem)}
+.westminster-hero h1{max-width:18ch;font-size:clamp(3rem,6vw,6rem)}
+.westminster-hero .button{margin-top:1.25rem}
+nav.market-tabs{box-sizing:border-box;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.15rem;width:min(27rem,100%);margin:0;padding:.15rem;background:#ece7dc;color:#193e34;border:1px solid #cec6b6;border-radius:2rem}
+.market-tabs a{display:grid;place-items:center;align-self:stretch;letter-spacing:normal;min-height:2.75rem;font-size:clamp(.8rem,3.8vw,1rem);line-height:1.2;padding:.45rem .2rem;text-align:center;white-space:nowrap}
+.market-tabs a[aria-current="page"]{background:#193e34;color:white}
+#available-homes{scroll-margin-top:6rem}
+#rental-filters label[hidden]{display:none}
+
+.market-tab-wrap {padding-block:1.5rem;width:min(88%,78rem);margin-inline:auto}
+@media(max-width:760px){.market-tab-wrap{width:90%}}
+
+.market-tab-wrap + #available-homes {margin-top:0}
+
+@media(max-width:420px){nav.market-tabs{grid-template-columns:1.15fr 1fr}}

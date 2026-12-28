@@ -24,10 +24,14 @@ const cityMarkers = cityCards.map((card, index) => {
   }).addTo(communityMap);
   function selectCity() {
     cityCards.forEach((item, i) => {
-      item.setAttribute('aria-pressed', String(i === index));
+      if (!item.hasAttribute('href')) item.setAttribute('aria-pressed', String(i === index));
       cityMarkers[i].getElement().classList.toggle('current', i === index);
     });
     communityMap.setView(marker.getLatLng(), 12);
+  }
+  if (card.hasAttribute('href')) {
+    marker.on('click', () => location.assign(card.href));
+    return marker;
   }
   card.addEventListener('click', selectCity);
   marker.on('click', selectCity);
@@ -38,7 +42,7 @@ function fitCommunities() {
   communityMap.invalidateSize();
   communityMap.fitBounds(L.latLngBounds(cityMarkers.map(marker => marker.getLatLng())), {paddingTopLeft:[15,24],paddingBottomRight:[86,24]});
   cityCards.forEach((card,i) => {
-    card.setAttribute('aria-pressed','false');
+    if (!card.hasAttribute('href')) card.setAttribute('aria-pressed','false');
     cityMarkers[i].getElement().classList.remove('current');
   });
 }

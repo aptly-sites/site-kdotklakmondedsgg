@@ -126,7 +126,7 @@ body:has(#rental-detail) > main {
   --control-border:#bac7bf;
   --chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23254539' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 6 5 5 5-5'/%3E%3C/svg%3E");
 }
-#rental-filters{display:grid;grid-template-columns:minmax(9rem,1.4fr) minmax(8rem,1.15fr) max-content minmax(5rem,.7fr) minmax(5rem,.7fr) minmax(10rem,1fr) auto;gap:14px;border:1px solid #d5dcd4;border-radius:10px;background:#f7f7f2}
+#rental-filters{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(4,minmax(0,1fr)) max-content;gap:14px;border:1px solid #d5dcd4;border-radius:10px;background:#f7f7f2}
 #rental-filters>label{min-width:0;gap:7px}
 #rental-filters :is(input[type=search],select,summary,button[type=reset]),#result-tools button{
   box-sizing:border-box;height:var(--control-height);margin:0;padding:0 12px;
@@ -236,3 +236,19 @@ body:has(.filter-drawer[open]){overflow:hidden}
 .property-address svg{width:.8em!important;height:.8em!important;fill:currentColor!important;fill-rule:evenodd;stroke:none!important}
 .rent-summary .summary-metrics{margin-top:1.1rem;padding-top:1rem;border-top:1px solid #d5d4c8}
 .booking>a.summary-status{display:inline-block;margin-left:0}
+
+#rental-filters .room-filter > div {display:block;width:min(22rem,calc(100vw - 2rem));padding:1.1rem;border-radius:.85rem;background:#fffdf7;z-index:5}
+.room-filter fieldset {border:0;padding:0;margin:0;min-width:0}
+.room-filter fieldset + fieldset {margin-top:1rem}
+.room-filter legend {padding:0;margin-bottom:.45rem;font-weight:650}
+.room-options {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.2rem}
+#rental-filters .room-options label {position:relative;display:block;cursor:pointer}
+.room-options input {position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.room-options span {display:grid;place-items:center;min-height:2.35rem;background:white;color:#183d34;border:1px solid #b9c4bc;border-radius:.45rem}
+.room-options input:checked + span {background:#204a3d;border-color:#204a3d;color:white}
+.room-options input:focus-visible + span {outline:2px solid #366f59;outline-offset:2px}
+
+#rental-filters .filter-field {display:grid;gap:7px;min-width:0;font-size:.85rem;font-weight:600}
+#rental-filters summary span {overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#rental-filters button[type=reset] {justify-self:start;align-self:end;height:34px;padding-inline:10px;font-size:.85rem}
+#result-tools .criteria-link {display:inline-flex;align-items:center;min-height:var(--control-height);box-sizing:border-box;padding-inline:1rem}
