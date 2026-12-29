@@ -252,3 +252,37 @@ body:has(.filter-drawer[open]){overflow:hidden}
 #rental-filters summary span {overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 #rental-filters button[type=reset] {justify-self:start;align-self:end;height:34px;padding-inline:10px;font-size:.85rem}
 #result-tools .criteria-link {display:inline-flex;align-items:center;min-height:var(--control-height);box-sizing:border-box;padding-inline:1rem}
+
+.empty-city-link {display:none}
+#listing-layout.empty-city :is(.map-wrap,#rental-map) {display:block}
+#listing-layout.empty-city #rental-cards {display:none}
+.empty-city .empty-city-link {
+  display:block;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:max-content;max-width:calc(100% - 2rem);box-sizing:border-box;padding:.9rem 1.25rem;
+  background:#164b39;color:white;border-radius:.55rem;text-align:center;font-weight:600;
+  line-height:1.45;text-decoration:none;box-shadow:0 3px 14px #10281f38;
+}
+.empty-city-link:hover {text-decoration:underline}
+.empty-city-link:focus-visible {outline:3px solid white;outline-offset:2px}
+
+#renter-faq details {border-bottom:1px solid #d5d5c8}
+#renter-faq summary {padding:.9rem 0;cursor:pointer;font-weight:600}
+#renter-faq p {max-width:70ch;line-height:1.6;overflow-wrap:anywhere}
+#renter-faq details p {margin:0 0 1rem}
+
+#renter-faq .faq-tools {margin:1rem 0}
+#renter-faq .faq-tools label {display:block;font-weight:600;margin-bottom:.4rem}
+#renter-question {box-sizing:border-box;width:100%;max-width:36rem;padding:.75rem;font:inherit;border:1px solid #96aa9f;border-radius:.4rem}
+#renter-faq .faq-topics {display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+#renter-faq button {min-height:44px;padding:.5rem .85rem;font:inherit;border:1px solid #698478;border-radius:.5rem;background:white;color:#164b39;cursor:pointer}
+#renter-faq button[aria-pressed=true] {background:#164b39;color:white}
+#renter-faq [data-faq-topic] {margin-top:1.5rem}
+
+#renter-faq.faq-ready {background:#fffcf5;border:1px solid #d5d5c8;border-radius:.6rem;padding:clamp(1rem,2.5vw,2rem);margin-block:1.5rem}
+#renter-faq.faq-ready h2 {margin-top:0}
+#renter-faq.faq-ready [data-faq-topic] {margin:0}
+#renter-faq.faq-ready [data-faq-topic] h3,#renter-faq [hidden] {display:none}
+#renter-faq .faq-topics {gap:.4rem;flex-wrap:nowrap;overflow-x:auto;padding:.2rem}
+#renter-faq .faq-topics button {flex:none;border-radius:2rem;font-size:.9rem}
+#renter-faq .renter-faq-pages:not([hidden]) {display:flex;justify-content:space-between;margin-top:1rem}
+#renter-faq .renter-faq-pages button:disabled {opacity:.45}

@@ -9,11 +9,11 @@ const interior=document.querySelector('.inside');
 const welcome=document.querySelector('.welcome');
 const step=document.querySelector('.step');
 const skip=document.querySelector('.tourlink');
-const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const reduced=(window.copperVineMotion || matchMedia('(prefers-reduced-motion: reduce)'));
 const limit=value=>Math.max(0,Math.min(1,value));
 const smooth=value=>value*value*(3-2*value);
 const interval=(value,start,end)=>smooth(limit((value-start)/(end-start)));
-let pending=false, playback=0;
+let pending=false, playback=0, renderNativeFilm;
 const siteHeader=document.querySelector('header');
 function updateRoomHeader(inRoom){
  const headerBottom=siteHeader.offsetHeight;
@@ -27,6 +27,7 @@ function render(){
  for(const [key,value] of Object.entries({w:width,h:height,x:left,y:top}))stage.style.setProperty('--photo-'+key,value+'px');
  const p=reduced.matches?0:limit(-tour.getBoundingClientRect().top/(tour.offsetHeight-h));
  if(document.documentElement.classList.contains("film-ready")){
+  renderNativeFilm?.(p);
   updateRoomHeader(stage.dataset.roomFrame==="true");
   step.textContent=p>.90?"Explore services ↓":"Step inside ↓";
   return;
@@ -95,22 +96,65 @@ if(filmMode && !reduced.matches){
  }
 }
 
-// Local previews cannot fetch sibling MP4 files under file://. Load the
-// same encoded film as a Blob there, and stream the MP4 on a served site.
-if (!filmMode && !reduced.matches) {
- const launch = source => startCabinFilm(source).catch(error => console.warn('Tour fallback:', error.message));
- if (location.protocol === 'file:') {
-  const bundle = document.createElement('script');
-  bundle.src = 'assets/tour-local.js';
-  bundle.onload = () => {
-   const data = Uint8Array.from(atob(window.copperTourData), char => char.charCodeAt(0));
-   delete window.copperTourData;
-   launch(new Blob([data], {type:'video/mp4'}));
-  };
-  document.head.append(bundle);
- } else {
-  launch('assets/denver-walkthrough.mp4');
+// The default tour scrubs a short-GOP MP4 directly, including on file:// previews.
+if (!filmMode) {
+ const video = document.createElement('video');
+ video.className = 'tour-film native-tour';
+ video.setAttribute('aria-hidden','true');
+ video.playsInline = true;
+ video.muted = true;
+ video.preload = 'auto';
+ video.poster = 'assets/tour-opening.jpg';
+ let scene, targetFrame = 0, failed = false;
+ function seek() {
+  if (!scene || video.seeking || !Number.isFinite(video.duration) || video.readyState < 2) return;
+  const time = Math.min(targetFrame / 24, video.duration - 1 / 24);
+  if (Math.abs(video.currentTime - time) >= 1 / 48) video.currentTime = time;
  }
+ function stopFilm() {
+  if (!scene) return;
+  renderNativeFilm = undefined;
+  title.style.removeProperty("transform");
+  welcome.style.removeProperty("transform");
+  scene = null;
+  document.documentElement.classList.remove('film-ready');
+  delete stage.dataset.roomFrame;
+  video.remove();
+  video.removeAttribute('src');
+  video.load();
+  queue();
+ }
+ function syncFilm() {
+  if (reduced.matches || failed) { stopFilm(); return; }
+  if (scene) return;
+  stage.prepend(video);
+  document.documentElement.classList.add('film-ready');
+  video.src = 'assets/denver-scroll.mp4';
+  scene = true;
+  renderNativeFilm = scroll => {
+   const time = scroll * 3.15;
+   const progress = limit((time - .8) / 2.2);
+   targetFrame = Math.round(progress * 240);
+   video.style.objectPosition = (70 - 20 * progress) + '% center';
+   const exit = limit((time - .3) / .5);
+   title.style.transform = 'translateX(' + (-115 * exit) + '%)';
+   title.style.opacity = 1 - exit;
+   roof.style.transform = 'none';
+   roof.style.visibility = time < .8 ? 'visible' : 'hidden';
+   const shown = limit((time - 2.736) / .264);
+   welcome.style.visibility = shown ? 'visible' : 'hidden';
+   welcome.style.opacity = shown;
+   welcome.style.transform = 'translateY(' + (18 * (1 - shown)) + 'px)';
+   stage.dataset.roomFrame = String(progress >= .88);
+   seek();
+  };
+  queue();
+ }
+ video.addEventListener('loadeddata',seek);
+ video.addEventListener('seeked',seek);
+ video.addEventListener('error',() => { if (video.hasAttribute('src')) { failed = true; stopFilm(); } });
+ reduced.addEventListener('change',syncFilm);
+ syncFilm();
 }
 
 const audienceCards = document.querySelectorAll('.audience-card');

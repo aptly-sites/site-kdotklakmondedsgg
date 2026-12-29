@@ -6,6 +6,10 @@
     if(cls)el.className=cls;
     return el;
   }
+  const loader=element('div',null,'vine-loading');
+  loader.setAttribute('role','status');
+  loader.append(element('span','Finding featured homes…'));
+  grid.append(loader);
   try{
     const response=await fetch('https://app.getaptly.com/api/portal/listings/kDoTkLAKmonDedSGG',{signal:AbortSignal.timeout(12000)});
     if(!response.ok)return;
@@ -30,4 +34,5 @@
       if(cities.size===3)break;
     }
   }catch{/* Browse available homes remains available when inventory cannot load. */}
+  finally{loader.remove();}
 })();

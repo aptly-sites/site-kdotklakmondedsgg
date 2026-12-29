@@ -1,6 +1,6 @@
 const navToggle = document.querySelector('.nav-toggle');
 const primaryNav = document.getElementById('primary-nav');
-const menus = primaryNav.querySelectorAll('.nav-menu');
+const menus = primaryNav.querySelectorAll('details');
 function closePrimaryNav() {
   navToggle.setAttribute('aria-expanded', 'false');
   menus.forEach(menu => { menu.open = false; });
@@ -14,7 +14,7 @@ document.addEventListener('click', event => {
 });
 document.addEventListener('keydown', event => {
   if (event.key !== 'Escape') return;
-  const openMenu = [...menus].find(menu => menu.open);
+  const openMenu = event.target.closest?.("details[open]") || [...menus].find(menu => menu.open);
   if (openMenu) {
     openMenu.open = false;
     openMenu.querySelector('summary').focus();

@@ -116,6 +116,8 @@
 .renter-story section{margin:clamp(2rem,5vw,4rem) 0}
 .renter-story h2{font:400 clamp(2rem,4vw,3.6rem)/1.08 var(--font-heading);margin:0 0 1rem}
 .renter-story p,.renter-story li{max-width:68ch;line-height:1.6}
+.renter-story .equal-housing p{max-width:none}
+.equal-housing a{text-decoration:underline;text-underline-offset:.16em}
 .renter-reasons{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1.5rem}
 .renter-reasons article{border-top:2px solid #bf9771;padding-top:1rem}
 .renter-reasons h3{margin:0}
@@ -169,3 +171,9 @@ nav.market-tabs{box-sizing:border-box;display:grid;grid-template-columns:repeat(
 .market-tab-wrap + #available-homes {margin-top:0}
 
 @media(max-width:420px){nav.market-tabs{grid-template-columns:1.15fr 1fr}}
+
+.renter-cta-group {display:contents}
+@media(max-width:760px){
+  .renter-cta-group {display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin-top:1rem}
+  .renter-cta-group :is(.button,.renter-action) {margin:0;min-height:44px;box-sizing:border-box}
+}

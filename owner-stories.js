@@ -6,7 +6,7 @@
   if (!section) return;
   const plate = section.querySelector('.figure-panel'), cv = plate.querySelector('canvas'), c = cv.getContext('2d');
   const cap = plate.querySelector('.caption'), rows = [...section.querySelectorAll('li')];
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)'), phone = matchMedia('(max-width: 860px)');
+  const reduced = (window.copperVineMotion || matchMedia('(prefers-reduced-motion: reduce)')), phone = matchMedia('(max-width: 860px)');
   const SPIN = 1500, STAGGER = 110, MOVE = 900, ARC = .82;   // ms, ms, ms, radians between characters
   const DIGITS = '0123456789', LETTERS = 'aenortdy';
   let active = -1, raf = 0, start = 0, W = 0, H = 0, D = 1, size = 0, size0 = 0, size1 = 0, cols = [];
@@ -124,7 +124,7 @@ if (reviewSection) {
   const readReviews = reviewSection.querySelector('[data-read]');
   const pauseReviews = reviewSection.querySelector('[data-pause]');
   const smallReviews = matchMedia('(max-width:700px)');
-  const staticReviews = matchMedia('(prefers-reduced-motion:reduce)');
+  const staticReviews = (window.copperVineMotion || matchMedia('(prefers-reduced-motion:reduce)'));
   function layoutReviews() {
     const moving = !staticReviews.matches && readReviews.getAttribute('aria-expanded') === 'false';
     const count = smallReviews.matches ? 1 : 2;

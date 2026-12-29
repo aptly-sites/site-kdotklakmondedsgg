@@ -1,35 +1,82 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rental details | Homes For Rent | Copper Vine</title><link rel="stylesheet" href="homepage.css"><link rel="stylesheet" href="owner-resources.css"><script defer src="navigation.js"></script><link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css"><link rel="stylesheet" href="rentals.css"><script defer src="assets/vendor/leaflet/leaflet.js"></script><script defer src="rentals.js"></script></head><body><header class="in-room"><a href="index.html#home" aria-label="Copper Vine home"><img src="assets/copper-vine.webp" alt="Copper Vine"></a><button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" type="button">Menu ☰</button><nav id="primary-nav" aria-label="Primary"><details class="nav-menu owners-menu" name="primary-dropdown"><summary>Owners</summary><div>
-    <a href="property-management.html">Overview</a>
-    <a href="property-management.html#plan-pricing">Pricing</a>
-    <a href="property-management.html#owner-calculators">Calculators</a>
-    <a href="property-management.html#owner-faq">FAQs</a>
-    <a href="property-management.html#rental-analysis">Rental Analysis</a>
-    <a href="owners.html">Existing Owners</a>
-  </div></details><a href="tenants.html">Residents</a>
+<!doctype html><html lang="en"><head><link rel="stylesheet" href="accessibility.css"><script src="accessibility.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rental details | Homes For Rent | Copper Vine</title><link rel="stylesheet" href="homepage.css"><link rel="stylesheet" href="owner-resources.css"><script defer src="navigation.js"></script><link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css"><link rel="stylesheet" href="rentals.css"><script defer src="assets/vendor/leaflet/leaflet.js"></script><script defer src="rentals.js"></script><script defer src="renter-faq.js"></script></head><body><header class="in-room"><a href="index.html#home" aria-label="Copper Vine home"><img src="assets/copper-vine.webp" alt="Copper Vine"></a><button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" type="button">Menu ☰</button><nav id="primary-nav" aria-label="Primary"><details class="nav-menu services-menu" name="primary-dropdown"><summary>Services</summary><div><div class="service-group"><strong>Property Management</strong><a href="property-management.html">Overview</a><a href="property-management.html#plan-pricing">Pricing</a><a href="property-management.html#owner-calculators">Calculators</a><a href="property-management.html#owner-faq">FAQs</a><a href="property-management.html#rental-analysis">Rental Analysis</a></div><div class="service-group"><strong>Real Estate</strong><a href="westminster-real-estate.html">Overview</a><a href="buyers.html">Buyers</a><a href="sellers.html">Sellers</a></div></div></details><a href="owners.html">Owners</a><a href="tenants.html">Residents</a>
   <a href="vendors.html">Vendors</a>
   <a href="agents.html">Agents</a>
   <details class="nav-menu" name="primary-dropdown"><summary>Company</summary><div><a href="our-team.html">Team</a><a href="/blog/">Blog</a><a href="contact.html">Contact Us</a><a href="careers.html">Careers</a></div></details>
-  <a class="navcta" href="westminster-homes-for-rent.html">Find a rental ↗</a>
+  <a class="navcta" href="homes-for-rent.html">Find a rental ↗</a>
   <details class="login-menu nav-menu" name="primary-dropdown"><summary>Login</summary><div>
     <a href="https://coppervinepropertymanagement.rentvine.com/portals/owner/">Owner portal</a>
     <a href="https://coppervinepropertymanagement.rentvine.com/portals/resident/">Resident portal</a>
     <a href="https://portal.getaptly.com/kDoTkLAKmonDedSGG/applicant/home/login">Applicant login</a>
   </div></details></nav></header>
-<main id="home"><nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a id="back-rentals" href="westminster-homes-for-rent.html">Find a rental</a></li><li aria-current="page">Rental details</li></ol></nav><article class="rent-shell" id="rental-detail"><p id="listing-status" role="status"><img src="assets/copper-vine-mark.png" alt=""> Finding available homes…</p><noscript><a href="https://portal.getaptly.com/search/kDoTkLAKmonDedSGG/">Browse Copper Vine rentals on Aptly</a></noscript></article></main><footer class="site-footer" id="footer">
+<main id="home"><nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a id="back-rentals" href="homes-for-rent.html">Find a rental</a></li><li aria-current="page">Rental details</li></ol></nav><article class="rent-shell" id="rental-detail"><p id="listing-status" role="status" class="vine-loading"><span>Loading listing details…</span></p><noscript><a href="https://portal.getaptly.com/search/kDoTkLAKmonDedSGG/">Browse Copper Vine rentals on Aptly</a></noscript></article>
+<section id="renter-faq" class="rent-shell" aria-labelledby="renter-faq-title">
+  <h2 id="renter-faq-title">Questions about renting this home</h2>
+  <div class="faq-tools" hidden>
+    <label for="renter-question">Search renter questions</label>
+    <input type="search" id="renter-question" placeholder="Try income, deposit, or showing">
+    <div class="faq-topics" role="group" aria-label="Filter questions by topic"></div>
+    <p role="status"></p>
+    <button type="button" class="faq-reset" hidden>Clear filters</button>
+  </div>
+<section data-faq-topic="Tours"><h3>Tours</h3>
+<details name="renter-questions"><summary>How can I tour this home?</summary>
+    <p>Select <strong>Schedule Showing</strong> on the listing to book a visit or contact the leasing team. If you apply before seeing the home in person, Copper Vine requires a sight-unseen addendum.</p>
+  </details>
+<details name="renter-questions"><summary>Is there a virtual tour?</summary><p>When a home has a virtual tour, select Virtual Tour on the listing to watch it. If you need to see a room or feature the tour skips, ask leasing about an in-person showing.</p></details>
+<details name="renter-questions"><summary>Can I apply before visiting?</summary><p>Yes. Copper Vine requires a sight-unseen addendum if you apply without viewing the property in person.</p></details>
+</section>
+<section data-faq-topic="Eligibility"><h3>Eligibility</h3>
+<details name="renter-questions"><summary>How much income do I need?</summary>
+    <p>Copper Vine’s published minimum is verifiable gross income of twice your share of the monthly rent. If a housing subsidy covers part of the rent, use the portion you pay. For example, a $900 monthly share corresponds to $1,800 in gross monthly income.</p>
+  </details>
+<details name="renter-questions"><summary>What credit score does Copper Vine look for?</summary><p>The published standard is 560. When multiple people apply together, Copper Vine averages the available scores. Applicants using housing subsidies are exempt from credit-score considerations except where federal law requires otherwise.</p></details>
+<details name="renter-questions"><summary>Can I apply with a guarantor or without a credit history?</summary><p>A sole applicant without an established score generally needs an approved guarantor unless an exemption applies. Guarantors need a credit score of at least 700 and verified gross income of at least four times the monthly rent. Contact leasing to confirm whether a guarantor is an option for your application.</p></details>
+<details name="renter-questions"><summary>What does screening cover?</summary><p>Copper Vine reviews identity, verified income, credit, rental history, background information, and whether the application is complete and accurate. See the <a href="rental-criteria.html">screening criteria</a> for exceptions and how these factors are evaluated.</p></details>
+</section>
+<section data-faq-topic="Applications"><h3>Applications</h3>
+<details name="renter-questions"><summary>Who needs to apply, and what documents should we have ready?</summary>
+    <p>Each adult age 18 or older completes a separate application. Have a government-issued ID and proof of income ready. If you’re employed, you can provide two recent pay stubs, a job offer letter, or your prior-year tax return. The <a href="rental-criteria.html">rental criteria</a> list accepted documents for self-employment, housing assistance, and other income.</p>
+  </details>
+<details name="renter-questions"><summary>How do I apply for this home?</summary><p>Select Apply on the listing. Check the address before starting, then submit your application, identification, income documents, screening profile, and any applicable fee.</p></details>
+<details name="renter-questions"><summary>What if I’m self-employed or receive housing assistance?</summary><p>For self-employment, provide your last two months of bank statements and your prior-year tax return. For housing assistance, retirement, disability, or other income, provide documentation that verifies that source.</p></details>
+<details name="renter-questions"><summary>Can I use a portable tenant screening report?</summary><p>Copper Vine accepts qualifying reports issued within the past 30 days. The reporting agency must make the report available to Copper Vine, and you must certify that the information has not materially changed. See the <a href="rental-criteria.html">portable report requirements</a> before paying a fee.</p></details>
+<details name="renter-questions"><summary>When will my application be reviewed?</summary><p>Copper Vine processes complete applications daily. Review begins once the required documents, identity verification, pet screening, and applicable fees are in. If you’re approved but another applicant is selected, your approval is valid for 30 days and you can apply for another Copper Vine home without another application fee.</p></details>
+</section>
+<section data-faq-topic="Pets and costs"><h3>Pets and costs</h3>
+<details name="renter-questions"><summary>Can I bring my pet?</summary>
+    <p>Pet acceptance, restrictions, and costs depend on the home. Confirm your pet’s eligibility with leasing before paying an application fee. Copper Vine requires a screening profile from every applicant, including those without pets. Assistance animals are exempt from ordinary pet restrictions, pet rent, and pet deposits.</p>
+  </details>
+<details name="renter-questions"><summary>Do I need a screening profile if I have no pets?</summary><p>Yes. All applicants complete a <a href="https://coppervine.petscreening.com/">PetScreening profile</a>, including households without pets. Use the appropriate profile for your household.</p></details>
+<details name="renter-questions"><summary>What does it cost to apply and move in?</summary>
+    <p>The standard application fee is $50 per applicant unless an exemption applies. Copper Vine waives the application fee when you provide a qualifying portable tenant screening report. A $150 lease initiation fee is due when you sign a new lease. Check this listing’s one-time costs for the advertised deposit and ask leasing to confirm your move-in total.</p>
+  </details>
+<details name="renter-questions"><summary>How can I confirm the security deposit?</summary><p>Check the one-time costs on the listing and ask leasing to confirm your amount. Copper Vine’s rental criteria describe how credit qualifications can affect the deposit and which exceptions apply.</p></details>
+</section>
+<section data-faq-topic="Move-in"><h3>Move-in</h3>
+<details name="renter-questions"><summary>When can my lease start?</summary>
+    <p>Check the listing’s availability date first. Copper Vine generally asks you to begin the lease within 21 days of application approval. If you need a later start, ask leasing before applying. A later date requires approval from both the owner and management.</p>
+  </details>
+<details name="renter-questions"><summary>What happens after approval?</summary><p>Look for the lease through DocuSign. Copper Vine asks you to sign within 24 hours and provide the required deposits and fees by certified funds the next business day.</p></details>
+<details name="renter-questions"><summary>Do I need liability insurance?</summary><p>Residents must maintain at least $100,000 in liability coverage. You can provide your own qualifying policy or use the available landlord liability insurance program. See the rental criteria for the current program fee.</p></details>
+</section>
+<div class="renter-faq-pages" hidden><button type="button">Previous</button><button type="button">Next</button></div>
+  <p>Read the <a href="rental-criteria.html">full rental criteria</a> or contact leasing Monday–Friday, 9 AM–5 PM, at <a href="tel:+13037507070">303-750-7070</a> or <a href="mailto:leasing@coppervinepm.com">leasing@coppervinepm.com</a>.</p>
+</section>
+</main><footer class="site-footer" id="footer">
   <div class="footer-lead">
     <div><a href="index.html#home" aria-label="Copper Vine home"><img src="assets/footer/logo-footer.webp" alt="Copper Vine Property Management"></a>
       <p>Managed by Neighbors.</p></div>
     <address><strong>Westminster, Colorado</strong><a href="tel:3037507070">303.750.7070</a><a href="index.html#communities">Explore our Denver metro communities →</a></address>
   </div>
   <div class="footer-directory">
-    <section><h2>Owners</h2><a href="index.html#owners">Owner services</a><a href="property-management.html#owner-guarantees">Our guarantees</a><a href="property-management.html#rental-analysis">Free rental analysis</a><a href="https://coppervinepropertymanagement.rentvine.com/portals/owner/">Owner login</a></section>
-    <section><h2>Renters</h2><a href="westminster-homes-for-rent.html">Find a rental</a><a href="tenants.html">Resident resources</a><a href="https://coppervinepropertymanagement.rentvine.com/portals/resident/">Resident login</a></section>
+    <section><h2>Owners</h2><a href="index.html#owners">Owner services</a><a href="property-management.html#owner-guarantees">Our guarantees</a><a href="property-management.html#rental-analysis">Free rental analysis</a><a href="https://coppervinepropertymanagement.rentvine.com/portals/owner/">Owner login</a><a href="westminster-property-management.html">Westminster property management</a><a href="arvada-property-management.html">Arvada property management</a><a href="thornton-property-management.html">Thornton property management</a><a href="broomfield-property-management.html">Broomfield property management</a><a href="brighton-property-management.html">Brighton property management</a></section>
+    <section><h2>Renters</h2><a href="homes-for-rent.html">Find a rental</a><a href="tenants.html">Resident resources</a><a href="https://coppervinepropertymanagement.rentvine.com/portals/resident/">Resident login</a><a href="westminster-homes-for-rent.html">Westminster homes for rent</a><a href="arvada-homes-for-rent.html">Arvada homes for rent</a><a href="thornton-homes-for-rent.html">Thornton homes for rent</a><a href="broomfield-homes-for-rent.html">Broomfield homes for rent</a><a href="brighton-homes-for-rent.html">Brighton homes for rent</a></section>
     <section><h2>Company</h2><a href="our-team.html">Meet the team</a><a href="agents.html">Agent referrals</a><a href="vendors.html">Vendors</a><a href="contact.html">Contact us</a></section>
   </div>
   <div class="footer-marks">
     <div class="affiliation-marks"><img src="assets/footer/narpm.svg" alt="National Association of Residential Property Managers"><img src="assets/footer/eho.svg" alt="Equal Housing Opportunity"><a href="https://www.bbb.org/us/co/denver/profile/property-management/copper-vine-property-management-1296-90258764/#sealclick"><img src="assets/footer/bbb.png" alt="Copper Vine’s Better Business Bureau profile"></a></div>
     <div class="social-marks"><a href="https://www.facebook.com/p/Copper-Vine-Property-Management-61579614155032/" aria-label="Copper Vine on Facebook"><img src="assets/footer/facebook.svg" alt=""></a><a href="https://www.instagram.com/coppervinepm" aria-label="Copper Vine on Instagram"><img src="assets/footer/instagram.svg" alt=""></a><a href="https://www.youtube.com/@CopperVinePM" aria-label="Copper Vine on YouTube"><img src="assets/footer/youtube.svg" alt=""></a><a href="https://www.linkedin.com/company/coppervinepropertymanagement" aria-label="Copper Vine on LinkedIn"><img src="assets/footer/linkedin.svg" alt=""></a></div>
   </div>
-  <div class="footer-base"><a href="privacy-policy.html">Privacy policy</a><a href="terms-of-service.html">Terms of service</a><a href="sitemap.html">Sitemap</a><a href="#home">Back to top ↑</a></div>
+  <div class="footer-base"><a href="privacy-policy.html">Privacy policy</a><a href="terms-of-service.html">Terms of service</a><a href="sitemap.html">Sitemap</a><a href="#home">Back to top ↑</a><a href="https://www.getaptly.com/websites">Website designed by Aptly</a></div>
 </footer></body></html>
 </body></html>

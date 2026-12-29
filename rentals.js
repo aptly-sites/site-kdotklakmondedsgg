@@ -183,7 +183,7 @@
   }
   let active=0, deckPosition=0, deckTarget=0;
   let resumeAt=0;
-  const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+  const reducedMotion=(window.copperVineMotion || matchMedia('(prefers-reduced-motion: reduce)'));
   let paused=reducedMotion.matches;
   function selectHome(index){
     if(!visible.length)return;
@@ -320,6 +320,11 @@
     }).addTo(map);
   }
   function initMap(){
+    if(market){
+      const browse=link('No current listings. Check out our listings in other cities.',searchPage);
+      browse.className='empty-city-link';
+      $('rental-map').after(browse);
+    }
     if(!window.L){$('map-status').textContent='Map unavailable. Browse the homes in the list.';return;}
     map=L.map('rental-map',{scrollWheelZoom:false,minZoom:9,maxZoom:18}).setView([39.82,-104.98],10);
     addDenverBasemap(map);
@@ -342,11 +347,12 @@
     for(const key of ['min','max']){const slider=form.elements[key+'Slider'];slider.disabled=!prices.length;slider.min=Number.isFinite(low)?low:0;slider.max=high;slider.value=v[key]||(key==='min'?slider.min:slider.max);delete v[key+'Slider'];}
     const url=new URL(location.href);for(const [k,val] of Object.entries(v)){if(val)url.searchParams.set(k,val);else url.searchParams.delete(k);}if(url.href!==location.href)history.replaceState(null,'',url);
     $('result-count').textContent=visible.length+' '+(visible.length===1?'home':'homes');const list=$('rental-cards');cardEvents?.abort();cardEvents=new AbortController();list.replaceChildren(...visible.map(card));
-    if(market && !visible.length){
-      const status=$('listing-status');
-      status.replaceChildren(homes.length ? `No ${market} homes match these filters. ` : `There are currently no available homes in ${market}. `,link('Browse Denver-area rentals',searchPage));
-      status.hidden=false;
-    }else $('listing-status').hidden=true;
+    if(market){
+      const empty=!visible.length;
+      $('listing-layout').classList.toggle('empty-city',empty);
+      $('map-toggle').disabled=empty;
+      if(empty) map?.invalidateSize();
+    }
     if(!visible.length && !market)list.append(node('p',market ? 'No Westminster homes match your search right now.' : 'No available properties.'),link('Search all our listings',searchPage));fitMap();renderDeck();
   }
   function setupFilterDrawer(){
@@ -705,6 +711,9 @@
     const bookingActions=node('div',null,'actions');bookingActions.id='booking-actions';
     bookingActions.append(link('Schedule Showing',h.tour||'contact.html','rent-action primary'),link('Apply',h.apply||portal,'rent-action primary'));
     aside.append(phoneRow,link('Rental Requirements','rental-criteria.html','booking-requirements'),bookingActions);
+    const faq = $('renter-faq');
+    faq.className = 'listing-section';
+    body.append(faq);
     grid.append(body,aside);copy.append(grid,schools);
     const distance=x=>h.coords&&x.coords?window.L.latLng(h.coords).distanceTo(x.coords):Infinity;
     const others=homes.filter(x=>x.id!==h.id&&x.coords&&h.coords).sort((a,b)=>distance(a)-distance(b)).slice(0,3);

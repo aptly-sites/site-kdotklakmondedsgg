@@ -1,0 +1,134 @@
+.estate-hero {background-image:linear-gradient(0deg,#102d25ed,#102d2550),url(assets/real-estate-banner.webp);color:white;padding-top:9rem}
+.estate-hero h1 {max-width:18ch}
+.estate-hero p {margin:1rem 0}
+.estate-links {display:flex;align-items:center;flex-wrap:wrap;gap:.75rem}
+.estate-links a {display:inline-flex;align-items:center;min-height:44px;padding:.55rem 1rem;background:#174638;color:white;border-radius:.5rem}
+.estate-topics,.estate-card {width:min(90%,65rem);margin:2rem auto}
+.estate-card {padding:clamp(1.25rem,4vw,3rem);border:1px solid #d4cbbb;border-radius:1rem;background:#fffdf6;color:#183e32;scroll-margin-top:7rem}
+.estate-card :is(h2,h3) {font-family:var(--font-heading);line-height:1.15}
+.estate-card h2 {font-size:clamp(1.8rem,4vw,3.4rem)}
+.estate-card h3 {margin-top:1.45rem;font-size:1.45rem}
+.estate-card :is(p,ul,ol) {margin:.85rem 0;max-width:78ch}
+.estate-card :is(ul,ol) {padding-left:1.6rem}
+.estate-card a {text-decoration:underline;text-underline-offset:.16em}
+.estate-card a + a {margin-left:.8rem}
+
+#estate-service-map {height:clamp(22rem,55vh,34rem);border-radius:.8rem;isolation:isolate}
+.estate-map-label {display:inline-block;width:max-content;background:#174638;border:1px solid white;color:white;border-radius:2rem;padding:2px 7px;font:600 12px/16px system-ui,sans-serif;white-space:nowrap;box-shadow:0 1px 4px #143c3255}
+#estate-service-map .leaflet-control-zoom {display:grid;gap:0;overflow:hidden;border:1px solid #84968d;border-radius:.45rem}
+#estate-service-map .leaflet-control-zoom a {display:grid;place-items:center;box-sizing:border-box;width:44px;height:44px;margin:0;padding:0;text-decoration:none;line-height:1;color:#174638;background:white}
+
+
+.estate-layout {width:min(94%,90rem);margin:2rem auto;display:grid;grid-template-columns:minmax(0,1.65fr) minmax(19rem,1fr);align-items:start;gap:clamp(1rem,3vw,3rem)}
+.estate-layout .estate-card {box-sizing:border-box;width:100%;margin:0 0 1.5rem}
+.estate-layout #contact {min-width:0;scroll-margin-top:6rem}
+@media(min-width:901px) and (min-height:760px) {
+  .estate-layout #contact {position:sticky;top:6rem}
+}
+.estate-layout #contact-inquiry {padding:clamp(.9rem,1.4vw,1.35rem);gap:.55rem}
+.estate-layout #contact-inquiry h2 {font-family:var(--font-heading);font-size:clamp(1.5rem,2.2vw,2rem);line-height:1.1;margin:0 0 .25rem}
+.estate-layout #contact-inquiry .contact-pair {grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+.estate-layout #contact-inquiry label {font-size:.9375rem;line-height:1.25}
+.estate-layout #contact-inquiry :is(input,select,textarea) {box-sizing:border-box;min-width:0;margin-top:.2rem;padding:.45rem .55rem;font-size:1rem}
+.estate-layout #contact-inquiry textarea {resize:vertical}
+.estate-layout #contact-inquiry p {font-size:.875rem;line-height:1.35;margin:0}
+.estate-layout #contact-inquiry output:empty {display:none}
+@media(max-width:440px) {
+  .estate-layout #contact-inquiry .contact-pair {grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:900px) {
+  .estate-layout {display:block;width:90%}
+  .estate-layout #contact {position:static;max-height:none;overflow:visible}
+}
+
+#connected-approach {width:min(94%,64rem);margin:0 auto;padding:clamp(7rem,10vw,9rem) 0 2rem;text-align:center}
+#connected-approach h1 {font:600 clamp(2.3rem,5vw,4.6rem)/1.05 var(--font-heading);color:#183e32;text-wrap:balance;margin:0 auto 1.25rem}
+#connected-approach .estate-links {justify-content:center;margin-top:1rem}
+#connected-approach img {display:block;width:100%;height:auto}
+
+:is(#buying-process,#selling-process) {scroll-margin-top:7rem}
+:is(#buying-process,#selling-process) .buying-path {list-style:none;padding:0;margin:1.5rem 0 0}
+.buying-path > li {position:relative;padding-bottom:1rem}
+.buying-path > li:not(:last-child)::before {content:"";position:absolute;left:1rem;top:2rem;bottom:0;border-left:2px solid #bd9675}
+.buying-path summary {display:flex;align-items:center;gap:.75rem;min-height:44px;font-weight:700;cursor:pointer}
+.buying-path summary::-webkit-details-marker {display:none}
+.buying-path summary span {display:grid;place-items:center;flex:none;width:2rem;height:2rem;border-radius:50%;background:#174638;color:white}
+.buying-path summary::after {content:"+";margin-left:auto}
+.buying-path details[open] summary::after {content:"−"}
+.buying-step {margin-left:2.75rem}
+.buying-step h4 {margin:1rem 0 .3rem}
+
+#mortgage {width:min(94%,80rem);margin:clamp(2rem,5vw,5rem) auto;color:#173e32;scroll-margin-top:7rem}
+#mortgage h2 {font:600 clamp(2rem,4vw,3.6rem)/1.1 var(--font-heading)}
+#mortgage > p {margin:.75rem 0 1.5rem}
+.mortgage-layout {display:grid;grid-template-columns:minmax(0, .8fr) minmax(0,1.2fr);border:1px solid #d3cbbc;border-radius:1rem;background:#fffdf7;overflow:hidden}
+#buyer-mortgage,.loan-summary {padding:clamp(1.1rem,3vw,2.5rem);min-width:0}
+#buyer-mortgage {background:#edece2}
+#mortgage h3 {margin:0 0 1rem;font:600 1.55rem/1.15 var(--font-heading)}
+.loan-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+.loan-fields label {display:grid;gap:.3rem;font-weight:600}
+.loan-fields input {box-sizing:border-box;width:100%;min-width:0;border:1px solid #929f90;border-radius:.45rem;padding:.65rem;background:white;color:inherit;font:inherit}
+#buyer-mortgage fieldset {border:0;padding:0;margin:1.2rem 0}
+#buyer-mortgage legend {font-weight:600;margin-bottom:.5rem}
+#buyer-mortgage fieldset label {position:relative;display:inline-flex;margin:0 .3rem .35rem 0;cursor:pointer}
+#buyer-mortgage fieldset input {position:absolute;opacity:0}
+#buyer-mortgage fieldset span {display:block;padding:.55rem .75rem;border-radius:2rem;border:1px solid #859588}
+#buyer-mortgage fieldset input:checked + span {background:#174638;color:white}
+#buyer-mortgage fieldset input:focus-visible + span {outline:3px solid #975b38;outline-offset:2px}
+#mortgage summary {padding:.65rem 0;cursor:pointer;font-weight:600}
+#mortgage-result {display:block;font:600 clamp(2rem,4vw,3.6rem)/1.15 var(--font-heading)}
+#mortgage-result.invalid {font:inherit}
+.payment-breakdown {display:grid;grid-template-columns:minmax(5rem,1fr) minmax(0,2fr);align-items:center;gap:1rem;margin:1.25rem 0}
+.payment-ring {aspect-ratio:1;border-radius:50%;display:grid;place-items:center}
+.payment-ring img {width:68%;height:68%;object-fit:contain;box-sizing:border-box;padding:16%;border-radius:50%;background:#fffdf7}
+#mortgage dl {margin:0}
+.payment-breakdown dl div {display:flex;justify-content:space-between;gap:.5rem;align-items:baseline;border-bottom:1px solid #ded8cc;padding:.4rem 0}
+.payment-breakdown dt i {display:inline-block;width:.65rem;height:.65rem;background:var(--key);border-radius:50%;margin-right:.4rem}
+#mortgage dd {margin:0;font-weight:650;font-variant-numeric:tabular-nums}
+.loan-totals {display:flex;flex-wrap:wrap;gap:1rem 2rem;padding:1rem 0;border-block:1px solid #ded8cc}
+.loan-schedule {max-height:18rem;overflow:auto}
+.loan-schedule table {width:100%;text-align:right;font-variant-numeric:tabular-nums}
+.loan-schedule th,.loan-schedule td {padding:.35rem}
+@media(max-width:820px){.mortgage-layout {grid-template-columns:1fr}}
+@media(max-width:480px){.payment-breakdown {grid-template-columns:1fr}.payment-ring {width:6rem}.loan-fields {gap:.55rem}}
+
+.estate-hero.buyers-hero {
+  background:linear-gradient(90deg,#112e29dc,transparent 78%),linear-gradient(0deg,#1029229c,transparent 65%),url("assets/buyers-blue-bear.webp") 60% 38%/cover;
+}
+@media(max-width:700px) {
+  .estate-hero.buyers-hero {background-position:center,center,65% center}
+}
+
+.estate-hero.sellers-hero {
+  background:linear-gradient(90deg,#112e29dc,transparent 78%),linear-gradient(0deg,#102922a8,transparent 68%),url("assets/sellers-flatirons.webp") 76% top/cover;
+}
+
+#home-value form:not([hidden]),#home-value fieldset {display:grid;gap:.8rem}
+#home-value fieldset {padding:.8rem 0;border:none;border-top:1px solid #cabda8;min-width:0}
+#home-value legend {font-weight:700;padding-right:.6rem}
+#home-value label {display:block;font-weight:600}
+#home-value :is(input:not([type=checkbox],[hidden]),select) {display:block;box-sizing:border-box;width:100%;margin-top:.25rem;padding:.6rem;border:1px solid #87998e;border-radius:.4rem;background:white;color:#183e32;font:inherit}
+.value-fields:not([hidden]) {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.8rem}
+#home-value button {justify-self:start;background:#174638;color:white;padding:.65rem 1rem;border:0;border-radius:.4rem;font:inherit;cursor:pointer}
+#home-value button:disabled {opacity:.65}
+#value-status:empty {display:none}
+
+.estate-layout > #home-value {min-width:0;padding:clamp(1rem,2vw,1.75rem)}
+.estate-layout > #home-value h2 {font-size:clamp(1.6rem,2.4vw,2.35rem)}
+#home-value > #contact {display:block;height:0;position:static;scroll-margin-top:7rem}
+@media(min-width:901px) {
+  .estate-layout > #home-value {position:sticky;top:6rem;max-height:calc(100dvh - 7rem);overflow-y:auto}
+  #home-value .value-fields {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+#home-value .value-stepper {
+  display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;
+  margin-top:.25rem;padding:0 2px;border:1px solid #87998e;border-radius:.4rem;background:white;
+}
+#home-value .value-stepper button {width:44px;min-height:44px;padding:0;background:transparent;color:#174638;font-size:1.25rem}
+#home-value .value-stepper button:hover:enabled {background:#eef3ef}
+#home-value .value-stepper input[type=number] {appearance:textfield;min-width:0;margin:0;padding:.3rem 0;border:0;background:transparent;text-align:center}
+#home-value .value-stepper :focus-visible {outline:2px solid #174638;outline-offset:-3px}
+#home-value .value-stepper input::-webkit-inner-spin-button {appearance:none}
+#home-value input[readonly] {background:#eeeae1}
+#home-value small:not(:empty) {display:block;color:#8a3025;margin-top:.25rem}

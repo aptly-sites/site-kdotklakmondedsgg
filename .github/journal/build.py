@@ -162,7 +162,7 @@ def render(docs, file_preview=False):
     header = nested(re.search(r'<header\b.*?</header>',shell,re.S)[0])
     footer = nested(re.search(r'<footer\b.*?</footer>',shell,re.S)[0])
     def page(name,desc,main):
-        markup = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(name)} | Copper Vine</title><meta name="description" content="{escape(desc,quote=True)}"><link rel="stylesheet" href="../homepage.css"><link rel="stylesheet" href="../journal.css"><script defer src="../navigation.js"></script></head><body>{header}<main id="home" class="journal">{main}</main>{footer}</body></html>'''
+        markup = f'''<!doctype html><html lang="en"><head><link rel="stylesheet" href="../accessibility.css"><script src="../accessibility.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(name)} | Copper Vine</title><meta name="description" content="{escape(desc,quote=True)}"><link rel="stylesheet" href="../homepage.css"><link rel="stylesheet" href="../journal.css"><script defer src="../navigation.js"></script></head><body>{header}<main id="home" class="journal">{main}</main>{footer}</body></html>'''
         if file_preview:
             return markup
         # Point hosted navigation directly at canonical clean URLs.

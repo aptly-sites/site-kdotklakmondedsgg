@@ -1,22 +1,15 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rent VS. Sell Calculator | Copper Vine</title><link rel="stylesheet" href="homepage.css"><link rel="stylesheet" href="owner-resources.css"><script defer src="navigation.js"></script><link rel="canonical" href="rent-sell-calculator.html">
+<!doctype html><html lang="en"><head><link rel="stylesheet" href="accessibility.css"><script src="accessibility.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rent VS. Sell Calculator | Copper Vine</title><link rel="stylesheet" href="homepage.css"><link rel="stylesheet" href="owner-resources.css"><script defer src="navigation.js"></script><link rel="canonical" href="rent-sell-calculator.html">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js" integrity="sha512-+NqPlbbtM1QqiK8ZAo4Yrj2c4lNQoGv8P79DPtKzj++l5jnN39rHA/xsqn8zE9l0uSoxaCdrOgFs6yjyfbBxSg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <link rel="stylesheet" type="text/css" href="//cdnjs.cloudflare.com/ajax/libs/jqueryui/1.10.3/css/base/jquery.ui.all.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jqPlot/1.0.8/jquery.jqplot.min.css" integrity="sha512-t+f30iN2gaBKFoysadEsaLpUsJ+psmHXRvz5WKztPFZ72XEoe6JY92VF2CmdYBtPsbmaiKECZZi/NrNQS5MntQ==" crossorigin="anonymous">
   <link rel="stylesheet" href="https://resources.nesthub.com/css/rent-sell-calc-bs5.css">
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jqPlot/1.0.8/jquery.jqplot.min.js" integrity="sha512-empa5Y87YvQmWo3VZ2tZLokl0c2lpskHB34394Nkt5bv3oNULOJZxqfNzGitbUqg2sunt6/qadAoXY3kGCqXGw==" crossorigin="anonymous"></script>
 <script defer type="text/javascript" src="https://resources.nesthub.com/js/rent-sell-calc-v3.js"></script>
-</head><body><header class="in-room"><a href="index.html#home" aria-label="Copper Vine home"><img src="assets/copper-vine.webp" alt="Copper Vine"></a><button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" type="button">Menu ☰</button><nav id="primary-nav" aria-label="Primary"><details class="nav-menu owners-menu" name="primary-dropdown"><summary>Owners</summary><div>
-    <a href="property-management.html">Overview</a>
-    <a href="property-management.html#plan-pricing">Pricing</a>
-    <a href="property-management.html#owner-calculators">Calculators</a>
-    <a href="property-management.html#owner-faq">FAQs</a>
-    <a href="property-management.html#rental-analysis">Rental Analysis</a>
-    <a href="owners.html">Existing Owners</a>
-  </div></details><a href="tenants.html">Residents</a>
+<link rel="stylesheet" href="calculator-dialog.css"><script defer src="legacy-report.js"></script><script defer src="rental-analysis.js"></script></head><body><header class="in-room"><a href="index.html#home" aria-label="Copper Vine home"><img src="assets/copper-vine.webp" alt="Copper Vine"></a><button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" type="button">Menu ☰</button><nav id="primary-nav" aria-label="Primary"><details class="nav-menu services-menu" name="primary-dropdown"><summary>Services</summary><div><div class="service-group"><strong>Property Management</strong><a href="property-management.html">Overview</a><a href="property-management.html#plan-pricing">Pricing</a><a href="property-management.html#owner-calculators">Calculators</a><a href="property-management.html#owner-faq">FAQs</a><a href="property-management.html#rental-analysis">Rental Analysis</a></div><div class="service-group"><strong>Real Estate</strong><a href="westminster-real-estate.html">Overview</a><a href="buyers.html">Buyers</a><a href="sellers.html">Sellers</a></div></div></details><a href="owners.html">Owners</a><a href="tenants.html">Residents</a>
   <a href="vendors.html">Vendors</a>
   <a href="agents.html">Agents</a>
   <details class="nav-menu" name="primary-dropdown"><summary>Company</summary><div><a href="our-team.html">Team</a><a href="/blog/">Blog</a><a href="contact.html">Contact Us</a><a href="careers.html">Careers</a></div></details>
-  <a class="navcta" href="westminster-homes-for-rent.html">Find a rental ↗</a>
+  <a class="navcta" href="homes-for-rent.html">Find a rental ↗</a>
   <details class="login-menu nav-menu" name="primary-dropdown"><summary>Login</summary><div>
     <a href="https://coppervinepropertymanagement.rentvine.com/portals/owner/">Owner portal</a>
     <a href="https://coppervinepropertymanagement.rentvine.com/portals/resident/">Resident portal</a>
@@ -37,13 +30,14 @@
     </section>
 
     <section class="calc-form pt-6">
-			<form id="calculator">
+			<label class="calc-address">Rental property address<input id="calc-address" name="address" required maxlength="300" autocomplete="street-address" placeholder="Street, unit, city, state and ZIP" form="calculator"></label>
+<form id="calculator">
         <div id="calcCarousel" class="calc-form__carousel carousel slide">
           <div class="carousel-inner">
             <div class="carousel-item active">
 							<div class="calc-instructions">
 								<div class="calc-instructions__left">
-									<h3 class="calc-form__heading">Step 1 of 3</h3>
+									<h3 class="calc-form__heading">Step 1 of 2</h3>
 								</div>
 								<div class="calc-instructions__right">
 									<h3 class="calc-instructions__heading">Instructions:</h3>
@@ -113,7 +107,7 @@
               </div>
             </div>
             <div class="carousel-item">
-              <h3 class="calc-form__heading">Step 2 of 3</h3>
+              <h3 class="calc-form__heading">Step 2 of 2</h3>
               <h4 class="calc-form__sub">property information, continued</h4>
               <div class="calc-form__container">
 
@@ -262,126 +256,13 @@
                   </div>
                 </div>
               </div>
-              <div class="calc-form__controls">
-                <button class="calc-form__btn" href="#calcCarousel">
-									Previous
-								</button>
-                <button class="calc-form__btn" href="#calcCarousel">Next
-									</button>
-              </div>
-            </div>
-            <div class="carousel-item">
-              <h3 class="calc-form__heading">Step 3 of 3</h3>
-              <h4 class="calc-form__sub">personal information</h4>
-              <div class="calc-form__container">
-                <div class="form-group form-group-text is-required">
-                  <label for="name">Name</label>
-                  <input id="name" type="text" class="form-control" name="name">
-                </div>
-                <div class="form-group form-group-email is-required">
-                  <label for="email">Email</label>
-                  <input id="email" type="email" class="form-control" name="email">
-                </div>
-                <div class="form-group form-group-phone is-required">
-                  <label for="phone">Phone</label>
-                  <input id="phone" type="tel" class="form-control" name="phone">
-                </div>
-                <div class="form-group form-group-address">
-                  <label for="address">Property Address</label>
-                  <input id="address" type="text" class="form-control" name="address">
-                </div>
-                <div class="form-group is-required"><label for="city">City</label>
-                  <input id="city" type="text" name="city" class="form-control" placeholder="">
-                </div>
-                <div class="form-group is-required"><label>State</label><select name="state" class="form-control">
-                    <option value=""></option>
-                    <option value="Alabama">Alabama</option>
-                    <option value="Alaska">Alaska</option>
-                    <option value="American Samoa (see also separate entry under AS)">American Samoa (see also separate entry under AS)</option>
-                    <option value="Arizona">Arizona</option>
-                    <option value="Arkansas">Arkansas</option>
-                    <option value="California">California</option>
-                    <option value="Colorado">Colorado</option>
-                    <option value="Connecticut">Connecticut</option>
-                    <option value="Delaware">Delaware</option>
-                    <option value="District of Columbia">District of Columbia</option>
-                    <option value="Florida">Florida</option>
-                    <option value="Georgia">Georgia</option>
-                    <option value="Guam (see also separate entry under GU)">Guam (see also separate entry under GU)</option>
-                    <option value="Hawaii">Hawaii</option>
-                    <option value="Idaho">Idaho</option>
-                    <option value="Illinois">Illinois</option>
-                    <option value="Indiana">Indiana</option>
-                    <option value="Iowa">Iowa</option>
-                    <option value="Kansas">Kansas</option>
-                    <option value="Kentucky">Kentucky</option>
-                    <option value="Louisiana">Louisiana</option>
-                    <option value="Maine">Maine</option>
-                    <option value="Maryland">Maryland</option>
-                    <option value="Massachusetts">Massachusetts</option>
-                    <option value="Michigan">Michigan</option>
-                    <option value="Minnesota">Minnesota</option>
-                    <option value="Mississippi">Mississippi</option>
-                    <option value="Missouri">Missouri</option>
-                    <option value="Montana">Montana</option>
-                    <option value="Nebraska">Nebraska</option>
-                    <option value="Nevada">Nevada</option>
-                    <option value="New Hampshire">New Hampshire</option>
-                    <option value="New Jersey">New Jersey</option>
-                    <option value="New Mexico">New Mexico</option>
-                    <option value="New York">New York</option>
-                    <option value="North Carolina">North Carolina</option>
-                    <option value="North Dakota">North Dakota</option>
-                    <option value="Northern Mariana Islands (see also separate entry under MP)">Northern Mariana Islands (see also separate entry under MP)</option>
-                    <option value="Ohio">Ohio</option>
-                    <option value="Oklahoma">Oklahoma</option>
-                    <option value="Oregon">Oregon</option>
-                    <option value="Pennsylvania">Pennsylvania</option>
-                    <option value="Puerto Rico (see also separate entry under PR)">Puerto Rico (see also separate entry under PR)</option>
-                    <option value="Rhode Island">Rhode Island</option>
-                    <option value="South Carolina">South Carolina</option>
-                    <option value="South Dakota">South Dakota</option>
-                    <option value="Tennessee">Tennessee</option>
-                    <option value="Texas">Texas</option>
-                    <option value="United States Minor Outlying Islands (see also separate entry under UM)">United States Minor Outlying Islands (see also separate entry under UM)</option>
-                    <option value="Utah">Utah</option>
-                    <option value="Vermont">Vermont</option>
-                    <option value="Virgin Islands, U.S. (see also separate entry under VI)">Virgin Islands, U.S. (see also separate entry under VI)</option>
-                    <option value="Virginia">Virginia</option>
-                    <option value="Washington">Washington</option>
-                    <option value="West Virginia">West Virginia</option>
-                    <option value="Wisconsin">Wisconsin</option>
-                    <option value="Wyoming">Wyoming</option>
-                  </select>
-                </div>
-                <div class="form-group form-group-comments">
-                  <label for="comments">Comments</label>
-                  <textarea id="comments" type="text" class="form-control" name="comments"></textarea>
-                </div>
-                <fieldset class="form-group form-group-services form-group-radio is-required">
-                  <legend for="property_management">Would you like us to send you information on our property management services?</legend>
-                  <div class="form-check form-check-inline">
-                    <input class="form-check-input" type="radio" name="property-management" id="property_management_0" value="Yes">
-                    <label class="form-check-label" for="property_management_0">Yes</label>
-                  </div>
-                  <div class="form-check form-check-inline">
-                    <input class="form-check-input" type="radio" name="property-management" id="property_management_1" value="No">
-                    <label class="form-check-label" for="property_management_1">No</label>
-                  </div>
-                </fieldset>
-                <div class="form-group form-group-hidden">
-                  <label for="results">Results</label>
-                  <input id="results" type="text" class="form-control" name="results">
-                </div>
-              </div>
-              <div class="calc-form__controls">
-                <button class="calc-form__btn" href="#calcCarousel">Previous</button>
-                <button id="calculate" type="submit" class="calc-form__btn">Get Results!</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </form>
+              <div class="calc-form__controls"><button class="calc-form__btn" type="button" href="#calcCarousel">Previous</button>
+ <button type="button" data-show-estimate>Update Estimate</button> <button type="button" data-send-results aria-haspopup="dialog">Send Me the Results</button></div></div></div></div>
+ </form><dialog id="results-dialog" aria-labelledby="results-title"><button type="button" data-close-results aria-label="Close">×</button><form class="analysis-form calculator-inquiry" method="post" action="/api/owner-lead">
+<h3 id="results-title">Email my estimate</h3><p>Receive a PDF with your assumptions and results.</p>
+<fieldset><legend>Your information</legend><label>Full name<input name="name" autocomplete="name" required maxlength="120"></label><label>Email<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+</fieldset>
+<button type="submit">Email my PDF</button><output aria-live="polite"></output></form></dialog>
 
     </section>
 
@@ -462,14 +343,14 @@
     <address><strong>Westminster, Colorado</strong><a href="tel:3037507070">303.750.7070</a><a href="index.html#communities">Explore our Denver metro communities →</a></address>
   </div>
   <div class="footer-directory">
-    <section><h2>Owners</h2><a href="index.html#owners">Owner services</a><a href="property-management.html#owner-guarantees">Our guarantees</a><a href="property-management.html#rental-analysis">Free rental analysis</a><a href="https://coppervinepropertymanagement.rentvine.com/portals/owner/">Owner login</a></section>
-    <section><h2>Renters</h2><a href="westminster-homes-for-rent.html">Find a rental</a><a href="tenants.html">Resident resources</a><a href="https://coppervinepropertymanagement.rentvine.com/portals/resident/">Resident login</a></section>
+    <section><h2>Owners</h2><a href="index.html#owners">Owner services</a><a href="property-management.html#owner-guarantees">Our guarantees</a><a href="property-management.html#rental-analysis">Free rental analysis</a><a href="https://coppervinepropertymanagement.rentvine.com/portals/owner/">Owner login</a><a href="westminster-property-management.html">Westminster property management</a><a href="arvada-property-management.html">Arvada property management</a><a href="thornton-property-management.html">Thornton property management</a><a href="broomfield-property-management.html">Broomfield property management</a><a href="brighton-property-management.html">Brighton property management</a></section>
+    <section><h2>Renters</h2><a href="homes-for-rent.html">Find a rental</a><a href="tenants.html">Resident resources</a><a href="https://coppervinepropertymanagement.rentvine.com/portals/resident/">Resident login</a><a href="westminster-homes-for-rent.html">Westminster homes for rent</a><a href="arvada-homes-for-rent.html">Arvada homes for rent</a><a href="thornton-homes-for-rent.html">Thornton homes for rent</a><a href="broomfield-homes-for-rent.html">Broomfield homes for rent</a><a href="brighton-homes-for-rent.html">Brighton homes for rent</a></section>
     <section><h2>Company</h2><a href="our-team.html">Meet the team</a><a href="agents.html">Agent referrals</a><a href="vendors.html">Vendors</a><a href="contact.html">Contact us</a></section>
   </div>
   <div class="footer-marks">
     <div class="affiliation-marks"><img src="assets/footer/narpm.svg" alt="National Association of Residential Property Managers"><img src="assets/footer/eho.svg" alt="Equal Housing Opportunity"><a href="https://www.bbb.org/us/co/denver/profile/property-management/copper-vine-property-management-1296-90258764/#sealclick"><img src="assets/footer/bbb.png" alt="Copper Vine’s Better Business Bureau profile"></a></div>
     <div class="social-marks"><a href="https://www.facebook.com/p/Copper-Vine-Property-Management-61579614155032/" aria-label="Copper Vine on Facebook"><img src="assets/footer/facebook.svg" alt=""></a><a href="https://www.instagram.com/coppervinepm" aria-label="Copper Vine on Instagram"><img src="assets/footer/instagram.svg" alt=""></a><a href="https://www.youtube.com/@CopperVinePM" aria-label="Copper Vine on YouTube"><img src="assets/footer/youtube.svg" alt=""></a><a href="https://www.linkedin.com/company/coppervinepropertymanagement" aria-label="Copper Vine on LinkedIn"><img src="assets/footer/linkedin.svg" alt=""></a></div>
   </div>
-  <div class="footer-base"><a href="privacy-policy.html">Privacy policy</a><a href="terms-of-service.html">Terms of service</a><a href="sitemap.html">Sitemap</a><a href="#home">Back to top ↑</a></div>
+  <div class="footer-base"><a href="privacy-policy.html">Privacy policy</a><a href="terms-of-service.html">Terms of service</a><a href="sitemap.html">Sitemap</a><a href="#home">Back to top ↑</a><a href="https://www.getaptly.com/websites">Website designed by Aptly</a></div>
 </footer></body></html>
 </body></html>

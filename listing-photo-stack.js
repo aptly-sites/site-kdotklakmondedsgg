@@ -16,7 +16,7 @@
       try{
         await front.decode();
         front.className='incoming-photo';frame.append(front);
-        if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+        if(!(window.copperVineMotion || matchMedia('(prefers-reduced-motion: reduce)')).matches){
           await front.animate([
             {transform:'translateY(-8%) scale(.89) rotate(-3deg)',opacity:.6},
             {transform:'translateY(1%) scale(1.025) rotate(.7deg)',opacity:1,offset:.72},
@@ -27,7 +27,7 @@
         counter.textContent=(index+1)+' / '+photos.length;
       }catch{front.remove();}finally{busy=false;}
     }
-    const motion=matchMedia('(prefers-reduced-motion: reduce)');
+    const motion=(window.copperVineMotion || matchMedia('(prefers-reduced-motion: reduce)'));
     let visible=false,timer;
     function schedule(){
       clearInterval(timer);
