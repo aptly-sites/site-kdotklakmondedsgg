@@ -22,6 +22,18 @@ jobs:
             "$RUNNER_TEMP/journal-env/bin/pip" install 'lxml>=5,<7'
             "$RUNNER_TEMP/journal-env/bin/python" .github/journal/build.py
           fi
+      - name: Configure Copper Vine private review service
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          STUDIO_REVIEW_SERVICE_TOKEN: ${{ secrets.STUDIO_REVIEW_SERVICE_TOKEN }}
+          PAGES_PROJECT: ${{ github.event.repository.name }}
+        run: |
+          test "$PAGES_PROJECT" = "site-kdotklakmondedsgg"
+          test -n "$STUDIO_REVIEW_SERVICE_TOKEN"
+          printf '%s' "$STUDIO_REVIEW_SERVICE_TOKEN" | npx --yes wrangler@4 pages secret put STUDIO_REVIEW_SERVICE_TOKEN --project-name="$PAGES_PROJECT"
+          printf '%s' 259607d8f3a24ef6bfdf89accb9f6976 | npx --yes wrangler@4 pages secret put COPPER_VINE_STUDIO_REVIEW_PROJECT --project-name="$PAGES_PROJECT"
+          printf '%s' true | npx --yes wrangler@4 pages secret put WEBSITE_REVIEW_ENABLED --project-name="$PAGES_PROJECT"
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
         with:
