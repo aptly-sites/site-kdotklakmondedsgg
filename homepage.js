@@ -96,8 +96,10 @@ if(filmMode && !reduced.matches){
  }
 }
 
-// The default tour scrubs a short-GOP MP4 directly, including on file:// previews.
+// Touch devices use the scroll-driven exterior, foyer and living-room layers.
+// This keeps the fly-in independent of mobile media preload and seek policies.
 if (!filmMode) {
+ const layeredTour = matchMedia('(pointer: coarse), (max-width: 700px)');
  const video = document.createElement('video');
  video.className = 'tour-film native-tour';
  video.setAttribute('aria-hidden','true');
@@ -125,7 +127,7 @@ if (!filmMode) {
   queue();
  }
  function syncFilm() {
-  if (reduced.matches || failed) { stopFilm(); return; }
+  if (layeredTour.matches || reduced.matches || failed) { stopFilm(); return; }
   if (scene) return;
   stage.prepend(video);
   document.documentElement.classList.add('film-ready');
@@ -153,6 +155,7 @@ if (!filmMode) {
  video.addEventListener('loadeddata',seek);
  video.addEventListener('seeked',seek);
  video.addEventListener('error',() => { if (video.hasAttribute('src')) { failed = true; stopFilm(); } });
+ layeredTour.addEventListener('change',syncFilm);
  reduced.addEventListener('change',syncFilm);
  syncFilm();
 }
