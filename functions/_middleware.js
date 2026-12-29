@@ -10,11 +10,33 @@ class HeadInjector {
   }
 }
 
-export async function onRequest({ next, env }) {
+async function renderWithAnalytics({ next, env }) {
   const response = await next();
   const snippet = env.GOOGLE_ANALYTICS_SNIPPET;
   if (!snippet || !response.headers.get('content-type')?.includes('text/html')) {
     return response;
   }
   return new HTMLRewriter().on('head', new HeadInjector(snippet)).transform(response);
+}
+
+// Mount review UI only on the verified preview origin. Each visitor
+// receives a distinct backend session; the review service controls all data access.
+export async function onRequest(context) {
+  const response = await renderWithAnalytics(context);
+  const { request, env } = context;
+  const url = new URL(request.url);
+  if (url.origin !== 'https://site-kdotklakmondedsgg.pages.dev' ||
+      request.method !== 'GET' ||
+      env.WEBSITE_REVIEW_ENABLED !== 'true' ||
+      !env.STUDIO_REVIEW_SERVICE_TOKEN ||
+      env.COPPER_VINE_STUDIO_REVIEW_PROJECT !== '259607d8f3a24ef6bfdf89accb9f6976' ||
+      !response.headers.get('Content-Type')?.includes('text/html')) return response;
+  const out = new HTMLRewriter().on('body', { element(element) {
+    element.append('<script src="/website-review-link.js" defer></script>', { html: true });
+  }}).transform(response);
+  const headers = new Headers(out.headers);
+  for (const name of ['Content-Length', 'ETag']) headers.delete(name);
+  headers.set('Cache-Control', 'private, no-store');
+  headers.set('X-Robots-Tag', 'noindex, nofollow');
+  return new Response(out.body, { status: out.status, statusText: out.statusText, headers });
 }
